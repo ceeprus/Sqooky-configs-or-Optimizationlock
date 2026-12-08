@@ -1,3 +1,7 @@
+> This fork syncs with Sqooky's config every 6 hours. It changes only the field of view in `Sqooky's .gi/gameinfo.gi`: `r_aspectratio "2.22"` and `citadel_camera_hero_fov "105"`.
+>
+> [Download gameinfo.gi](https://raw.githubusercontent.com/ceeprus/Sqooky-configs-or-Optimizationlock/main/Sqooky's%20.gi/gameinfo.gi) (right-click, Save link as) and put it in `steamapps\common\Deadlock\game\citadel\`.
+
 ## Translations
 
 ### [🇲🇽 Instrucciones en español aqui](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_spanish.md)
