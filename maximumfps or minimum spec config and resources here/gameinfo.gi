@@ -823,7 +823,7 @@ GameInfo
 
         // --- 2. Field of View ---
         // r_aspectratio changes the zoom of the camera which in turn doesn't make the punch zoom in as jarring, but the command is not as intuitive to set precisely
-        r_aspectratio "2.5" // 1.75=80fov | 2.15=90fov | 2.49=100fov (every .15 interval = 5 fov).
+        r_aspectratio "2.22" // 1.75=80fov | 2.15=90fov | 2.49=100fov (every .15 interval = 5 fov).
 
         // --- 3. HUD ---
         // panorama_render_target_cache_max_size        "134217728" // default: "31457280" | This should increase the panorama cache size by 4x, needs more testing
@@ -1127,7 +1127,7 @@ GameInfo
         // cam_idealdist                                     "0"
         // citadel_camera_dist                               "0"
         // citadel_camera_height_approach_speed              "0"       //                  | This makes the camera go all black when set to zero. Cool!
-        // citadel_camera_hero_fov                           "106"     // default: "90"    | The field of view angle of the camera when following a hero.
+        citadel_camera_hero_fov                           "105"     // default: "90"    | The field of view angle of the camera when following a hero.
         // citadel_crosshair_hit_marker_duration             "0.00001" // default: "0.1"   | Removes the hitmarker when shooting people.
         // citadel_damage_text_show_effectiveness            "0"       // default: "0"     | Shows extra “effectiveness” info in damage text (e.g., resist/weakness style feedback). As far as I can tell this is unfinished right now
         // citadel_first_person                              "true"    //                  | Puts you in first person, messes up character rendering
