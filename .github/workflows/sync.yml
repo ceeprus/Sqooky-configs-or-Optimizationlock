@@ -1,0 +1,39 @@
+name: Sync upstream and apply FOV
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream, reapply FOV values
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Sqooky/Sqooky-configs-or-Optimizationlock.git
+          git fetch upstream main
+          # Upstream wins every conflict; the two values are reapplied right after.
+          git merge upstream/main -X theirs --no-edit
+
+          f="Sqooky's .gi/gameinfo.gi"
+          sed -i -E 's/^([[:space:]]*)r_aspectratio[[:space:]]+"[^"]*"/\1r_aspectratio "2.22"/' "$f"
+          sed -i -E 's#^([[:space:]]*)(//[[:space:]]*)?citadel_camera_hero_fov([[:space:]]+)"[^"]*"#\1citadel_camera_hero_fov\3"105"#' "$f"
+
+          # Fail loudly if upstream renamed or duplicated a line.
+          [ "$(grep -cE '^[[:space:]]*r_aspectratio "2.22"' "$f")" = 1 ]
+          [ "$(grep -cE '^[[:space:]]*citadel_camera_hero_fov[[:space:]]+"105"' "$f")" = 1 ]
+
+          git add "$f"
+          git diff --cached --quiet || git commit -m "Set r_aspectratio 2.22 and hero FOV 105"
+          git push
