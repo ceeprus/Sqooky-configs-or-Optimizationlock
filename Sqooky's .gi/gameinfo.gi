@@ -13,7 +13,7 @@
 //         /!#%|'-_- '\%k*|
 //     o   |*@/        \_/
 //         \)&|
-// OptimizationLock Ver. 4.1 by Sqooky with help from others <3
+// OptimizationLock Ver. 4.2 by Sqooky with help from others <3
 
 // Launch Options
 // Please experiemnt with -dx11 or -vulkan
@@ -779,7 +779,7 @@ GameInfo
         //      If you would like to donate as a means of showing thanks I have a kofi.     \\
         //      https://ko-fi.com/sqooky                                                    \\
 
-        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.1 -------- \\
+        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.2 -------- \\
         // The github is here https://github.com/Sqooky/OptimizationLock  \\
         // In-Depth Tutorial: https://www.youtube.com/watch?v=zC3wBYY98vU \\
         // The gamebanana:https://gamebanana.com/mods/656341 (it's usually behind, please check the github) \\
@@ -822,7 +822,7 @@ GameInfo
 
         // --- 2. Field of View ---
         // r_aspectratio changes the zoom of the camera which in turn doesn't make the punch zoom in as jarring, but the command is not as intuitive to set precisely
-        r_aspectratio "2.5" // 1.75=80fov | 2.15=90fov | 2.49=100fov (every .15 interval = 5 fov).
+        r_aspectratio "2.15" // 1.75=80fov | 2.15=90fov | 2.49=100fov (every .15 interval = 5 fov).
 
         // --- 3. HUD ---
         // panorama_render_target_cache_max_size        "134217728" // default: "31457280" | This should increase the panorama cache size by 4x, needs more testing
@@ -1315,6 +1315,7 @@ GameInfo
         sc_max_framebuffer_copies_per_layer   "0"     //
 
         // ================ Misc Testing Commands ================
+        r_citadel_shader_quality                     "0"     // default: "0" | Shader quality: 0 = low, 1 = medium, 2 = high (area lights, cubemaps on rough surfaces) This command was randomly re-added and is set to 2
         animgraph_enable_dirty_netvar_optimization   "true"  //
         citadel_hud_unit_indicators_v2_show_distance "true"  //
         con_enable                                   "true"  //
@@ -1337,7 +1338,7 @@ GameInfo
         wind_system_temporal_smoothing               "false" //
 
 
-        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.1 ------------------------------- \\
+        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.2 ------------------------------- \\
 
 
         rate
@@ -1485,6 +1486,7 @@ GameInfo
         parallel_perform_invalidate_physics                            "1"
         phys_agg_world_compounds                                       "0"
 
+        phys_cull_internal_mesh_contacts "1"
         cl_updaterate                "128"
         sv_parallel_checktransmit    "2"
         net_gather_child_fields_only "1"
