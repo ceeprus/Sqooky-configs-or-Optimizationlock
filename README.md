@@ -1,3 +1,6 @@
+# THIS IS A PROJECT MADE ENTIRELY WITHOUT AI. THIS PROJECT WILL ALWAYS STAY OPEN SOURCE AND FREE, AND WILL ALWAYS BE ANTI-AI
+LLMS SUCK
+
 ## Translations
 
 ### [🇲🇽 Instrucciones en español aqui](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_spanish.md)
