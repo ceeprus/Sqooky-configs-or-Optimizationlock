@@ -3,42 +3,42 @@ LLMS SUCK
 
 ## Translations
 
-### [🇲🇽 Instrucciones en español aqui](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_spanish.md)
+### [🇲🇽 Instrucciones en español aqui](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_spanish.md)
 
 Translated by [Tamara Mochaccina](https://throne.com/anonimacl) and Heathen
 
-### [🇷🇺 Инструкции на русском тута](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_russian.md)
+### [🇷🇺 Инструкции на русском тута](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_russian.md)
 
 Translated by [Egyptianscale](https://youtube.com/@egyptianscale?si=dut5A-T0kcPaHOCM)
 
-### [🇧🇷 Instruções em Português aqui](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_portuguese.md)
+### [🇧🇷 Instruções em Português aqui](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_portuguese.md)
 
 Translated by Linaa and [anartoast](https://ko-fi.com/anartoast)
 
-### [🇧🇬 Инструкции на български тук](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_bulgarian.md)
+### [🇧🇬 Инструкции на български тук](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_bulgarian.md)
 
 Translated by [Macchiako](https://ko-fi.com/kity985)
 
-### [🇮🇹 Istruzioni in italiano qui](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_italian.md)
+### [🇮🇹 Istruzioni in italiano qui](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_italian.md)
 
 Translated by Cyvoid
 
-### [🇫🇷 Instructions en français ici](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_french.md)
+### [🇫🇷 Instructions en français ici](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_french.md)
 
 Translated by Vi
 
-### [🇨🇳 中文说明](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_chinese.md)
+### [🇨🇳 中文说明](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_chinese.md)
 
 Translated by [ZHTodd223](https://github.com/ZHTodd223)
 
-### [🇺🇦 Інструкції українською тут](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_ukrainian.md)
+### [🇺🇦 Інструкції українською тут](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_ukrainian.md)
 
 Translated by [Sasha11711](https://gamebanana.com/members/4167224)
 
-### [🇹🇷 Türkçe talimatlar burada](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_turkish.md)
+### [🇹🇷 Türkçe talimatlar burada](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_turkish.md)
 [corpse2mor](https://steamcommunity.com/profiles/76561198892952457/) Tarafından Çevrildi.
 
-### [Belarusian Translation Here](https://github.com/Sqooky/OptimizationLock/blob/main/translations/README_belarusian.md)
+### [Belarusian Translation Here](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/translations/README_belarusian.md)
 
 By grazik.gafriginal
 
@@ -54,10 +54,10 @@ I've probably put _at least_ five hundred hours into working on this project. I 
 
 <a href="https://ko-fi.com/sqooky" target="_blank"><img height="90" src="https://files.gamebanana.com/img/ss/mods/6a29840754e45.jpg" alt="Buy Me a Coffee at ko-fi.com"></a> <br>
 
-#### [List of Donors](https://github.com/Sqooky/OptimizationLock#donors)
+#### [List of Donors](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock#donors)
 
 <div>
-  <img src="https://github.com/Sqooky/OptimizationLock/blob/main/media/joy.png?raw=true" alt="A picture reading Sqooky's .gi A collage of performance configs with the intent of optimizing the game."/>
+  <img src="https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/media/joy.png?raw=true" alt="A picture reading Sqooky's .gi A collage of performance configs with the intent of optimizing the game."/>
 </div>
 
 ## Base Instructions
@@ -70,13 +70,13 @@ To install the performance config replace the gameinfo.gi in `steamapps/common/d
 Here is a list of each config provided in this repository.
 | Config File | Purpose | Screenshots |
 |---------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------| --- |
-| [Sqooky's Config/Optimizationlock Default](https://github.com/Sqooky/OptimizationLock/blob/main/Sqooky's%20.gi/gameinfo.gi) | Performance oriented with the intent of not making the game ugly. I would recommend this for most users. | Screenshots avalible [here](https://github.com/Sqooky/OptimizationLock/tree/main/Sqooky's%20.gi) |
-| [Sqooky's Max FPS Config](https://github.com/Sqooky/OptimizationLock/blob/main/maximumfps%20or%20minimum%20spec%20config%20and%20resources%20here/gameinfo.gi) | Sqooky's Max Fps config. It is currently under development and as such isn't fully documented, but this config gives the best overall fps I am aware of. | No screenshots. |
-| [Boot's Max Fps](https://github.com/Sqooky/OptimizationLock/blob/main/boot's%20maxium%20fps%20config/gameinfo.gi) | Gives good fps but is functionally depricated as boot hasn't been able to maintain it for a while. | Screenshots avalible [here](https://github.com/Sqooky/OptimizationLock/tree/main/boot's%20maxium%20fps%20config) | |
-| [Kaizuchaneru's Minimum Spec](https://github.com/Sqooky/OptimizationLock/blob/main/kaizuchanerus%20minimum%20spec/gameinfo.gi) | This config prioritizes fps above all else and dramatically reduces graphical quality. Recommended for bad computers | Screenshots avalible [here](https://github.com/Sqooky/OptimizationLock/tree/main/kaizuchanerus%20minimum%20spec) |
-| [Piggy's gameinfo.gi](https://github.com/Sqooky/OptimizationLock/tree/main/Piggy's%20config) Piggy's config. Doesn't give the best fps overall but is here if you want to use it | |
-| [Eskay's gameinfo.gi](https://github.com/Sqooky/OptimizationLock/tree/main/Eskay's%20config) Eskay's config. Minor fork of Sqooky's with tweaks to suit her preferences. | |
-| [Convars.txt](https://github.com/Sqooky/OptimizationLock/blob/main/convars.txt) | Every single convar in the game's code. Not a proper config but instead a reference. | |
+| [Sqooky's Config/Optimizationlock Default](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/Sqooky's%20.gi/gameinfo.gi) | Performance oriented with the intent of not making the game ugly. I would recommend this for most users. | Screenshots avalible [here](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/tree/main/Sqooky's%20.gi) |
+| [Sqooky's Max FPS Config](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/maximumfps%20or%20minimum%20spec%20config%20and%20resources%20here/gameinfo.gi) | Sqooky's Max Fps config. It is currently under development and as such isn't fully documented, but this config gives the best overall fps I am aware of. | No screenshots. |
+| [Boot's Max Fps](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/boot's%20maxium%20fps%20config/gameinfo.gi) | Gives good fps but is functionally depricated as boot hasn't been able to maintain it for a while. | Screenshots avalible [here](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/tree/main/boot's%20maxium%20fps%20config) | |
+| [Kaizuchaneru's Minimum Spec](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/kaizuchanerus%20minimum%20spec/gameinfo.gi) | This config prioritizes fps above all else and dramatically reduces graphical quality. Recommended for bad computers | Screenshots avalible [here](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/tree/main/kaizuchanerus%20minimum%20spec) |
+| [Piggy's gameinfo.gi](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/tree/main/Piggy's%20config) Piggy's config. Doesn't give the best fps overall but is here if you want to use it | |
+| [Eskay's gameinfo.gi](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/tree/main/Eskay's%20config) Eskay's config. Minor fork of Sqooky's with tweaks to suit her preferences. | |
+| [Convars.txt](https://github.com/ceeprus/Sqooky-configs-or-Optimizationlock/blob/main/convars.txt) | Every single convar in the game's code. Not a proper config but instead a reference. | |
 
 # FAQ
 

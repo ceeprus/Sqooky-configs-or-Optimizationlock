@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch:
+    inputs:
+      test_embed:
+        description: Post a test embed with the last 3 upstream changes
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,6 +28,7 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/Sqooky/Sqooky-configs-or-Optimizationlock.git
           git fetch upstream main
+          echo "BEFORE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           # Upstream wins every conflict; the two values are reapplied right after.
           git merge upstream/main -X theirs --no-edit
 
@@ -36,5 +42,41 @@ jobs:
 
             git add "$f"
           done
+
+          # Point README links at this fork instead of upstream.
+          sed -i -E 's#github\.com/Sqooky/(OptimizationLock|Sqooky-configs-or-Optimizationlock)#github.com/ceeprus/Sqooky-configs-or-Optimizationlock#g' README.md
+          git add README.md
           git diff --cached --quiet || git commit -m "Set r_aspectratio 2.22 and hero FOV 105"
           git push
+
+      - name: Post Discord embed for new upstream commits
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          set -euo pipefail
+          [ -n "$WEBHOOK" ] || { echo "No DISCORD_WEBHOOK secret, skipping."; exit 0; }
+          new=$(git rev-list --count --no-merges "$BEFORE..upstream/main")
+          if [ "$new" -eq 0 ] && [ "${{ inputs.test_embed }}" = true ]; then
+            BEFORE=$(git rev-parse upstream/main~3); new=3
+          fi
+          [ "$new" -gt 0 ] || { echo "No new upstream commits."; exit 0; }
+
+          up=https://github.com/Sqooky/Sqooky-configs-or-Optimizationlock
+          fork=https://github.com/${{ github.repository }}
+          lines=$(git log --no-merges -10 --format="- [\`%h\`]($up/commit/%H) %s" "$BEFORE..upstream/main" | cut -c1-300)
+          [ "$new" -le 10 ] || lines="$lines"$'\n'"…and $((new - 10)) more"
+
+          jq -n --arg lines "$lines" --arg fork "$fork" --arg n "$new" '{
+            allowed_mentions: { parse: [] },
+            embeds: [{
+              title: "Deadlock config updated",
+              url: $fork,
+              color: 5814783,
+              description: ("\($n) new change(s) from Sqooky, FOV 2.22 / 105 kept.\n\n" + $lines),
+              fields: [
+                { name: "Default config", value: "[Download gameinfo.gi](\($fork)/raw/main/Sqooky%27s%20.gi/gameinfo.gi)", inline: true },
+                { name: "Max FPS config", value: "[Download gameinfo.gi](\($fork)/raw/main/maximumfps%20or%20minimum%20spec%20config%20and%20resources%20here/gameinfo.gi)", inline: true }
+              ],
+              timestamp: (now | todate)
+            }]
+          }' | curl -fsS -H "Content-Type: application/json" -d @- "$WEBHOOK"
