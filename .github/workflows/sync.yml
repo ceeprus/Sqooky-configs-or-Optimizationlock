@@ -36,5 +36,9 @@ jobs:
 
             git add "$f"
           done
+
+          # Point README links at this fork instead of upstream.
+          sed -i -E 's#github\.com/Sqooky/(OptimizationLock|Sqooky-configs-or-Optimizationlock)#github.com/ceeprus/Sqooky-configs-or-Optimizationlock#g' README.md
+          git add README.md
           git diff --cached --quiet || git commit -m "Set r_aspectratio 2.22 and hero FOV 105"
           git push
