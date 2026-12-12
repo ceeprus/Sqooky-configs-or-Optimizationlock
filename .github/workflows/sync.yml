@@ -39,6 +39,16 @@ jobs:
 
           # Point README links at this fork instead of upstream.
           sed -i -E 's#github\.com/Sqooky/(OptimizationLock|Sqooky-configs-or-Optimizationlock)#github.com/ceeprus/Sqooky-configs-or-Optimizationlock#g' README.md
+          # Upstream wins README conflicts, so re-add the fork note at the top if the merge dropped it.
+          if ! grep -q '^> This fork syncs' README.md; then
+            { cat <<'EOF'
+          > This fork syncs with Sqooky's config every hour. It changes only the field of view in both gameinfo.gi files (`Sqooky's .gi` and `maximumfps or minimum spec config and resources here`): `r_aspectratio "2.22"` and `citadel_camera_hero_fov "105"`. Everything else is Sqooky's.
+          >
+          > [Download gameinfo.gi](https://raw.githubusercontent.com/ceeprus/Sqooky-configs-or-Optimizationlock/main/Sqooky's%20.gi/gameinfo.gi) (right-click, Save link as) and put it in `steamapps\common\Deadlock\game\citadel\`.
+
+          EOF
+              cat README.md; } > README.tmp && mv README.tmp README.md
+          fi
           git add README.md
           git diff --cached --quiet || git commit -m "Set r_aspectratio 2.22 and hero FOV 105"
           git push
