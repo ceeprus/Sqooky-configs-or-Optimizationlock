@@ -795,7 +795,7 @@ GameInfo
         //citadel_always_show_active_hud_stats          "true"  // default: "false" | makes it so that the active stats are always visible
         citadel_camera_use_vmdl_flatten_vertical        "true"  // default: "true"  | Setting this command to false should improve responsiveness of mouse input but makes Rem, Venator, AND ESPICIALLY RAT KING's cameras move downwards when aiming down scope. Not exactly a dealbreaker but might be undesirable for some.
         citadel_portrait_world_renderer_off             "false" // default: "false" | Disables character models in shop and endgame screen
-        citadel_trooper_glow_disabled                   "true"     // default: "false"     | 1 = Disable friendly/enemy minion glow.
+        citadel_trooper_glow_disabled                   "true"     // default: "false"     | true = Disable friendly/enemy minion glow.
         cl_phys_enabled                                 "true"  // default: "true"  | Disables all physics. This means ragdolls just maintain the last pose and boxes don't fall over
         lb_enable_dynamic_lights                        "true"  // default: "1"     | SET THIS TO TRUE TO MAKE HERO PORTRAITS HAVE COLOR IN THE SHOP AND ENDGAME *Disables dynamic lights eg. walker, shop, tp, character abilities etc. (hero silhouettes go dark in menus as a side effect)
         r_citadel_enable_pano_world_blur                "true"  // default: "true"  | This command disables the blur in the shop and improves the performance of the shop DRAMATICALLY however it can cause visual issues with the pause menu on nvidia systems running vulkan. Please experiment.
