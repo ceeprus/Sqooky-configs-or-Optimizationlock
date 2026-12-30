@@ -14758,4 +14758,4 @@ zipline_use_new_latch 2 (developmentonly gamedll clientdll replicated defensive)
 
 zoom_sensitivity_ratio 1 (min: 0.01, max: 3, clientdll archive per_user)
 	Additional mouse sensitivity scale factor applied when FOV is zoomed in.
-dditional mouse sensitivity scale factor applied when FOV is zoomed in.
+ditional mouse sensitivity scale factor applied when FOV is zoomed in.
