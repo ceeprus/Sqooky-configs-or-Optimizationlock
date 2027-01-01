@@ -815,7 +815,7 @@ GameInfo
         r_size_cull_threshold                    "0.9"   // default: "0.8"   | This will control the distance trooper healthbars and boxes stop rendering *Culls small objects sooner based on screen size threshold (higher = more culling).
         sc_screen_size_lod_scale_override        "0.55"  // default: "-1"    | Controls LOD scale. Lower values will make sinners and playermodels look worse "my sinner's lights are little triangles"
         steam_inputhandler_enabled               "true"  // default: "true"  | This disables controller support when set to false. Setting to false should improve performance if you're not on a steam deck, but some people are, and I don't want an influx of "why no work with controller"
-        citadel_use_pvs_for_players              "false"  // default: "false"  | This is a weird command, it will cause players to be culled at certain distances, which can be undesirable if trying to hyperline or snipe on vindicta. For that reason it has been disabled, although if you don't need to shoot people from stupidly far away you should set it to true.
+        citadel_use_pvs_for_players              "false" // default: "false"  | This is a weird command, it will cause players to be culled at certain distances, which can be undesirable if trying to hyperline or snipe on vindicta. For that reason it has been disabled, although if you don't need to shoot people from stupidly far away you should set it to true.
 
         // --- Render Distance ---
         //r_farz       "7000" // This controls the far clipping plane, ie building/player popin   [def: "-1"]
@@ -836,25 +836,25 @@ GameInfo
         r_aspectratio "2.2" // 1.75=80fov | 2.15=90fov | 2.49=100fov (every .15 interval = 5 fov).
 
         // --- 3. HUD ---
-        panorama_render_target_cache_max_size        "134217728" // default: "31457280" | This should increase the panorama cache size by 4x, needs more testing
-        panorama_min_comp_layer_cache_cost              "0"     // default: "4096"     | Minimum size of a hud element before the game caches it. Setting it to zero means EVERYTHING is cached. This does have the unfortunate effect of raising vram usage by about 300mb
-        citadel_damage_report_enable                    "1"     // default: "1"        | Enables/Disables incoming/outgoing damage tab (tuning this off is very questionable but okay).
-        citadel_damage_text_batching_window_ability     "1000"  //                     | How long to wait until batching damage text.
-        citadel_distance_mouse_move_for_minimap_drawing "1"     // default: "15"       | this command makes drawing on the minimap more precise so you can actually doodle on it :D makes me happy
-        citadel_hideout_ball_show_juggle_count          "1"     // default: "0"        | Shows a fun juggle count minigame for hideout ball.
-        citadel_hideout_ball_show_juggle_fx             "1"     // default: "0"        | Shows juggle visual FX for hideout ball minigame.
-        citadel_hud_objective_health_debug_show_midboss "false" // default: "false"    | This makes midboss' health bar visible whenever it's able to be rendered. I like it, you might not
-        citadel_hud_objective_health_enabled            "2"     // default: "2"        | 0=Off, 1=Shrines, 2=T1/T2, 3=Barracks.
-        citadel_minimap_trooper_size                    "2"     // default: "3"        | The size of the white dots that are troopers on the minimap
-        citadel_show_minimap_reveal_indicators          "true"  //                     | idk yet
-        citadel_show_old_neutral_camp_icons             "false" //                     | idk yet
-        citadel_unit_status_old_update_rate             "15"    // default: "30"       | How frequently health bars can update. Lowering it should improve performance
-        citadel_unit_status_single_bar_mode             "false" // default: "false"    | This makes the v2 halth bar be one bar as opposed to multiple, which I find more easily readable
-        citadel_unit_status_stamina_low_pips            "7"     // default: "3"        | below this threshold stamina is permanantly visble
-        minimap_trooper_update_rate_hz                  "2"     // default: "5"        | How many times a second the icons for troopers are updated on the minimap
-        panorama_comp_layer_lru_lifetime                "4"     // default: "1"        | This should keep panorama caches loaded for longer so the game can use them more frequently.
-        v8_maximum_heap_size_mb                         "1024"  //                     | This should double the amount of cache used by the ingame hud, so less stutter! Yay!
-        citadel_unit_status_hide_names                  "true"  // default: "false"    | This should hide playernames from health bars.
+        panorama_render_target_cache_max_size           "134217728" // default: "31457280" | This should increase the panorama cache size by 4x, needs more testing
+        panorama_min_comp_layer_cache_cost              "0"         // default: "4096"     | Minimum size of a hud element before the game caches it. Setting it to zero means EVERYTHING is cached. This does have the unfortunate effect of raising vram usage by about 300mb
+        citadel_damage_report_enable                    "1"         // default: "1"        | Enables/Disables incoming/outgoing damage tab (tuning this off is very questionable but okay).
+        citadel_damage_text_batching_window_ability     "1000"      //                     | How long to wait until batching damage text.
+        citadel_distance_mouse_move_for_minimap_drawing "1"         // default: "15"       | this command makes drawing on the minimap more precise so you can actually doodle on it :D makes me happy
+        citadel_hideout_ball_show_juggle_count          "1"         // default: "0"        | Shows a fun juggle count minigame for hideout ball.
+        citadel_hideout_ball_show_juggle_fx             "1"         // default: "0"        | Shows juggle visual FX for hideout ball minigame.
+        citadel_hud_objective_health_debug_show_midboss "false"     // default: "false"    | This makes midboss' health bar visible whenever it's able to be rendered. I like it, you might not
+        citadel_hud_objective_health_enabled            "2"         // default: "2"        | 0=Off, 1=Shrines, 2=T1/T2, 3=Barracks.
+        citadel_minimap_trooper_size                    "2"         // default: "3"        | The size of the white dots that are troopers on the minimap
+        citadel_show_minimap_reveal_indicators          "true"      //                     | idk yet
+        citadel_show_old_neutral_camp_icons             "false"     //                     | idk yet
+        citadel_unit_status_old_update_rate             "15"        // default: "30"       | How frequently health bars can update. Lowering it should improve performance
+        citadel_unit_status_single_bar_mode             "false"     // default: "false"    | This makes the v2 halth bar be one bar as opposed to multiple, which I find more easily readable
+        citadel_unit_status_stamina_low_pips            "7"         // default: "3"        | below this threshold stamina is permanantly visble
+        minimap_trooper_update_rate_hz                  "2"         // default: "5"        | How many times a second the icons for troopers are updated on the minimap
+        panorama_comp_layer_lru_lifetime                "4"         // default: "1"        | This should keep panorama caches loaded for longer so the game can use them more frequently.
+        v8_maximum_heap_size_mb                         "1024"      //                     | This should double the amount of cache used by the ingame hud, so less stutter! Yay!
+        citadel_unit_status_hide_names                  "true"      // default: "false"    | This should hide playernames from health bars.
 
         // --- 4. Lighting & Shadows ---
         lb_enable_stationary_lights "false" // default: "1" | *Disables stationary lights (map looks flatter but more performant).
@@ -961,7 +961,7 @@ GameInfo
         props_break_max_pieces_perframe "0"    // default: "16" | Makes boxes and troopers break into a single piece Say thank you to jasper that this can be set to 0 now <3
 
         // ================ Visual Clarity ================
-        cl_show_splashes                     "0"     // default: "1"    | Disables splash effects (water/impact splashes).
+        cl_show_splashes "0" // default: "1"    | Disables splash effects (water/impact splashes).
         //mat_colorcorrection                  "0"     // default: "1"    | Disables/ Enables color correction (game looks less vibrant when off).
         r_character_decal_resolution         "4"     // default: "1024" | Resolution of character decal textures.
         r_depth_of_field                     "0"     // default: "1"    | Disables depth of field.
@@ -1052,42 +1052,42 @@ GameInfo
         // Most of the commands here I am unsure of the effects/efficacy of. They are included for posterity.
         //r_low_latency                                   "0"     // default: "1"     | This acts as the convar which enables low latency, hardware dependent
         //sc_force_materials_batchable                    "true"  // default: "false" | I would imagine this functions as the variable is named.
-        cc_captiontrace                                   "0" // default: "1"     | Show missing closecaptions (0 = no, 1 = devconsole, 2 = show in hud)
-        citadel_bullet_shot_offset_fade_time              "0"
-        citadel_show_survey                               "true"
-        citadel_test_ranked_summary                       "true"
-        cl_batch_entity_list_ops_during_latch             "true"  // default: "false" | Batch entity list adds / removes while latching interpolated variables to avoid mutex contention.
-        cl_enable_eye_occlusion                           "false" // default: "true"
-        cl_generate_postdataupdatepreserved               "false" // default: "true"  | Do we update entities when their statuses haven't changed
-        cl_interp_parallel                                "true"  // default: "false" | Run interpolation in parallel for entities with no children.
-        cl_phys_assume_fixed_tick_interval                "true"  // default: "true"  | Assume the client uses a fixed tickrate like the server (which may not always be true)
-        csm_viewmodel_farz                                "1"     //
-        csm_viewmodel_max_shadow_dist                     "1"     //
-        csm_viewmodel_max_visible_dist                    "1"     //
-        csm_viewmodel_nearz                               "512"   //
-        debug_draw_enable                                 "true"  // default: "true"
-        default_fov                                       "0"     //
-        engine_max_ticks_to_simulate                      "2"     // default: "-1"    | Max number of ticks to simulate per frame, after which simulation will start to slow down compared to real time.
-        r_async_compute_fog                               "true"  // default: "false" | Just whether to asyncroniously render fog
-        r_citadel_depth_prepass_dynamic_objects           "false" // default: "true"  | Should be not prepassing entities that move
-        r_citadel_glow_health_bar_debug                   "false" // default: "true"  | This seems to be a command controlling the rendering of a debug tool. Seeing as its inclusion doesn't benefit us I have disabled it
-        r_citadel_gpu_preview_denoise_passes              "0"     // default: "3"
-        r_drawropes                                       "false" // default: "true"
-        r_drawtracers_firstperson                         "false" // default: "true"
-        r_drawviewmodel                                   "false" // default: "true"
-        r_enable_rigid_animation                          "false" // default: "true"
-        r_hair_ao                                         "0"     // default: "1"     | Disables hair ambient occlusion/shading pass.
-        r_max_portal_render_targets                       "2"     // default: "0"     | Maxium number of Doorman doors to allow rendering. This will cause visual bugs when set to 1, either set it to 2 or 0 to disable them.
-        r_particle_model_new                              "false" // default: "false" | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
-        r_particle_model_new8                             "false" // default: "true"  | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
-        r_particle_newinput                               "true"  //
-        r_pixelvisibility_partial                         "false" // default: "true"  | As far as I am aware this disables the pixel visibility system which should reduce visual fidelity but saves you from drawing a ray (I THINK)
-        r_render_hair                                     "false" // default: "true"
-        r_renderdoc_auto_shader_pdbs                      "false" // default: "true"  | Automatically generate shader debug info on capture.
-        r_skip_precache_validation_check                  "true"  // default: "false" | I believe this checks to see if things are properly cached in a debug context, which we shouldn't need
-        r_strip_invisible_during_sceneobject_update       "1"     // default: "false" | idk ngl
-        sparseshadowtree_leaf_precision_viewmodel         "0"     // default: "0.0005"
-        viewmodel_fov                                     "0"     // default: "54"
+        cc_captiontrace                             "0" // default: "1"     | Show missing closecaptions (0 = no, 1 = devconsole, 2 = show in hud)
+        citadel_bullet_shot_offset_fade_time        "0"
+        citadel_show_survey                         "true"
+        citadel_test_ranked_summary                 "true"
+        cl_batch_entity_list_ops_during_latch       "true"  // default: "false" | Batch entity list adds / removes while latching interpolated variables to avoid mutex contention.
+        cl_enable_eye_occlusion                     "false" // default: "true"
+        cl_generate_postdataupdatepreserved         "false" // default: "true"  | Do we update entities when their statuses haven't changed
+        cl_interp_parallel                          "true"  // default: "false" | Run interpolation in parallel for entities with no children.
+        cl_phys_assume_fixed_tick_interval          "true"  // default: "true"  | Assume the client uses a fixed tickrate like the server (which may not always be true)
+        csm_viewmodel_farz                          "1"     //
+        csm_viewmodel_max_shadow_dist               "1"     //
+        csm_viewmodel_max_visible_dist              "1"     //
+        csm_viewmodel_nearz                         "512"   //
+        debug_draw_enable                           "true"  // default: "true"
+        default_fov                                 "0"     //
+        engine_max_ticks_to_simulate                "2"     // default: "-1"    | Max number of ticks to simulate per frame, after which simulation will start to slow down compared to real time.
+        r_async_compute_fog                         "true"  // default: "false" | Just whether to asyncroniously render fog
+        r_citadel_depth_prepass_dynamic_objects     "false" // default: "true"  | Should be not prepassing entities that move
+        r_citadel_glow_health_bar_debug             "false" // default: "true"  | This seems to be a command controlling the rendering of a debug tool. Seeing as its inclusion doesn't benefit us I have disabled it
+        r_citadel_gpu_preview_denoise_passes        "0"     // default: "3"
+        r_drawropes                                 "false" // default: "true"
+        r_drawtracers_firstperson                   "false" // default: "true"
+        r_drawviewmodel                             "false" // default: "true"
+        r_enable_rigid_animation                    "false" // default: "true"
+        r_hair_ao                                   "0"     // default: "1"     | Disables hair ambient occlusion/shading pass.
+        r_max_portal_render_targets                 "2"     // default: "0"     | Maxium number of Doorman doors to allow rendering. This will cause visual bugs when set to 1, either set it to 2 or 0 to disable them.
+        r_particle_model_new                        "false" // default: "false" | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
+        r_particle_model_new8                       "false" // default: "true"  | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
+        r_particle_newinput                         "true"  //
+        r_pixelvisibility_partial                   "false" // default: "true"  | As far as I am aware this disables the pixel visibility system which should reduce visual fidelity but saves you from drawing a ray (I THINK)
+        r_render_hair                               "false" // default: "true"
+        r_renderdoc_auto_shader_pdbs                "false" // default: "true"  | Automatically generate shader debug info on capture.
+        r_skip_precache_validation_check            "true"  // default: "false" | I believe this checks to see if things are properly cached in a debug context, which we shouldn't need
+        r_strip_invisible_during_sceneobject_update "1"     // default: "false" | idk ngl
+        sparseshadowtree_leaf_precision_viewmodel   "0"     // default: "0.0005"
+        viewmodel_fov                               "0"     // default: "54"
 
         // ================ Grass ================
         r_grass_end_fade   "0" // default: "300" | When to cull grass when far
@@ -1296,14 +1296,14 @@ GameInfo
         ai_motor_max_state_time_active           "0"     //
 
         // ================ citadel_ Commands ================
-        citadel_action_refresh_interval        "0.11"  //
-        citadel_damage_indicator_height        "10"    //
-        citadel_damage_indicator_radius        "1"     //
-        citadel_damage_indicator_width         "10"    //
-        citadel_enable_new_ping_particle       "true"  //
-        citadel_minimap_overlap_scan_distance  "0"     //
-        citadel_player_outline_enemies         "false" //
-        citadel_portrait_unit_ag2_enable       "false" //
+        citadel_action_refresh_interval       "0.11"  //
+        citadel_damage_indicator_height       "10"    //
+        citadel_damage_indicator_radius       "1"     //
+        citadel_damage_indicator_width        "10"    //
+        citadel_enable_new_ping_particle      "true"  //
+        citadel_minimap_overlap_scan_distance "0"     //
+        citadel_player_outline_enemies        "false" //
+        citadel_portrait_unit_ag2_enable      "false" //
 
         // ================ cl_ Commands ================
         cl_bone_cache_optimization    "1"     //
@@ -1593,4 +1593,3 @@ GameInfo
         ShowLowAvailableVirtualMemoryMessageBox "1"
     }
 }
-

@@ -148,8 +148,8 @@ GameInfo
     {
         BetaUniverse
         {
-            FakeLag             "0"
-            FakeLoss            "0"
+            FakeLag  "0"
+            FakeLoss "0"
             // FakeReorderPct   "0.05"
             // FakeReorderDelay "10"
             // FakeJitter       "low"
@@ -175,7 +175,7 @@ GameInfo
         LowLatency                         "1"
         VulkanOnly_Linux                   "1"
         VulkanRequireSubgroupWaveOpSupport "1"
-        VulkanRequireDescriptorIndexing    "1" 
+        VulkanRequireDescriptorIndexing    "1"
         VulkanSteamShaderCache             "1"
         VulkanSteamAppShaderCache          "1"
         VulkanSteamDownloadedShaderCache   "1"
@@ -407,8 +407,8 @@ GameInfo
             // Compressor               "lz4"
             // CompressMipsOnDisk       "1"
             // CompressMinRatio         "95"
-            AllowNP2Textures            "1"
-            AllowPanoramaMipGeneration  "1"
+            AllowNP2Textures           "1"
+            AllowPanoramaMipGeneration "1"
             // PublicToolsDefaultMaxRes "2048"
         }
     }
@@ -640,13 +640,13 @@ GameInfo
         mm_idle_show_warning_at_s               "999"   // How many seconds to wait before showing the idle warning dialog
         panorama_allow_transitions              "false" // Turns off UI anim (shop,etc)                                     [def: "1"]
         panorama_async_compute_mipgen           "1"
-        panorama_disable_blur                   "1"     // Disables UI blur effects in the UI.                              [def: "0"]
-        panorama_disable_box_shadow             "1"     // Disables UI box shadows in the UI (less GPU/UI cost).            [def: "0"]
-        panorama_temp_comp_layer_min_dimension  "128"   // Based on the name I'm implied to believe this is the minimum size for panorama compositing, ie blur, rounded corners, etc. [def: "512"]
-        panorama_transition_time_factor         "2"     // faster transition for the stuff that doesnt use animation
-        panorama_use_new_occlusion_invalidation "1"     // SPOOKY TESTING CONVARS HAS IT SET TO ZERO
+        panorama_disable_blur                   "1"   // Disables UI blur effects in the UI.                              [def: "0"]
+        panorama_disable_box_shadow             "1"   // Disables UI box shadows in the UI (less GPU/UI cost).            [def: "0"]
+        panorama_temp_comp_layer_min_dimension  "128" // Based on the name I'm implied to believe this is the minimum size for panorama compositing, ie blur, rounded corners, etc. [def: "512"]
+        panorama_transition_time_factor         "2"   // faster transition for the stuff that doesnt use animation
+        panorama_use_new_occlusion_invalidation "1"   // SPOOKY TESTING CONVARS HAS IT SET TO ZERO
         // r_citadel_enable_pano_world_blur     "false" // Default: true Enable world-blur style
-        r_dashboard_render_quality              "0"     // Sets dashboard/UI render quality (lower = cheaper UI rendering). [def: "1"]
+        r_dashboard_render_quality "0" // Sets dashboard/UI render quality (lower = cheaper UI rendering). [def: "1"]
 
         // ================ Shadows ================
         cl_globallight_shadow_mode                             "0" // No idea. It is disabled based on the name.                       [def: "2"]
@@ -831,21 +831,21 @@ GameInfo
         cl_updaterate                                   "128"  // Client snapshot update rate requested from the server (higher = more frequent updates).      [def: "128"]
         net_async_clientconnect                         "1"
         //r_frame_sync_enable                             "0" // was 0
-        sv_parallel_sendsnapshot                        "2"
+        sv_parallel_sendsnapshot "2"
 
         // ================ System Related ================
         // engine_allow_multiple_simulates_per_frame "false" // Default false, not sure about this one so dont change it
         // engine_allow_multiple_ticks_per_frame     "0"     // Remove
         // fs_async_threads                          "8"
         // mat_disable_dynamic_shader_compile        "1" // BUGGY
-        battery_saver                                "0" // Disables battery saver mode (no automatic throttling).                   [def: "0"]
-        cpu_level                                    "1" // CPU level.                                                               [def: "2"]
-        enable_priority_boost                        "1"
-        engine_max_ticks_to_simulate                 "33" // Max number of ticks to simulate per frame, after which simulation will start to slow down compared to real time. [Def: "-1"]
-        gpu_level                                    "1"  // GPU level literally doesn't matter, gets set to 2 in the engine
-        gpu_mem_level                                "1"  // GPU Memory level.                                                        [def: "2"]
-        r_low_latency                                "1"  // This acts as the convar which enables low latency, hardware dependent    [def: "1"]
-        think_limit                                  "10" // Limits how much “think” time/entities can process per tick (CPU cap).    [def: "10"]
+        battery_saver                "0" // Disables battery saver mode (no automatic throttling).                   [def: "0"]
+        cpu_level                    "1" // CPU level.                                                               [def: "2"]
+        enable_priority_boost        "1"
+        engine_max_ticks_to_simulate "33" // Max number of ticks to simulate per frame, after which simulation will start to slow down compared to real time. [Def: "-1"]
+        gpu_level                    "1"  // GPU level literally doesn't matter, gets set to 2 in the engine
+        gpu_mem_level                "1"  // GPU Memory level.                                                        [def: "2"]
+        r_low_latency                "1"  // This acts as the convar which enables low latency, hardware dependent    [def: "1"]
+        think_limit                  "10" // Limits how much “think” time/entities can process per tick (CPU cap).    [def: "10"]
 
         // ================ Input ================
         cl_input_enable_raw_keyboard "1" // Enables raw keyboard input handling (more direct input path).[def: "0"]
@@ -853,34 +853,34 @@ GameInfo
 
         // ================ Particles ================
         // cl_particle_sim_fallback_base_multiplier "5" // How aggressive the switch to fallbacks will be depending on how far over the cl_particle_sim_fallback_threshold_ms the sim time is. [def: "5"]
-        cl_aggregate_particles                      "1"
-        cl_particle_batch_mode                      "1"     // Has a range of 1 or 2, 2 will make celeste's auto rebound look weird and 0 will make them not batch [def: "1"]
+        cl_aggregate_particles "1"
+        cl_particle_batch_mode "1" // Has a range of 1 or 2, 2 will make celeste's auto rebound look weird and 0 will make them not batch [def: "1"]
         // cl_particle_fallback_base                   "10"    // Base for falling back to cheaper effects under load.             [def: "0"]
         // cl_particle_fallback_multiplier             "10"    // Multiplier for falling back to cheaper effects under load.       [def: "0"]
-        cl_particle_max_count                       "0"     // Maximum allowed particles. Setting it too low will cause issues. With flooding from the console.  [def: "0"]
+        cl_particle_max_count "0" // Maximum allowed particles. Setting it too low will cause issues. With flooding from the console.  [def: "0"]
         // cl_particle_sim_fallback_base_multiplier    "100"   // How aggressive the switch to fallbacks will be depending on how far over the cl_particle_sim_fallback_threshold_ms the sim time is.  Higher numbers are more aggressive. [def: "5"]
         // cl_particle_sim_fallback_threshold_ms       "0"     // Amount of simulation time that can elapse before new systems start falling back to cheaper versions [def: "6"]
-        particle_cluster_nodraw                     "0"     // Skips drawing particle “clusters”/grouped particle batches (performance, fewer small effects). [def: "0"]
-        particle_cluster_use_collision_hulls        "true" // REPLICATED CONVAR, MIGHT NEED TO MATCH WITH SERVER
-        r_RainParticleDensity                       "0"     // Density of Particle Rain 0-1.                                    [def: "1"]
-        r_citadel_screenspace_particles_full_res    "0"
-        r_draw_particle_children_with_parents       "0"     // I believe this handles the drawing of little visual flourish particles. [def: "-1"]
-        r_drawparticles                             "true"  // default: true - might change to false again
-        r_limit_particle_job_duration               "1"     // Seems to help with particle clutter, although I am not sure.             [def: "false"]
-        r_particle_batch_collections                "true"  // Batches collections of particles, typically batch rendering is faster so this is set to true. [def: "false"]
-        r_particle_cables_cast_shadows              "0"     // Disables shadow casting from cable/rope-like particle effects. [def: "1"]
-        r_particle_cables_render                    "false" // default true break lash ult, might need to set back to 1
-        r_particle_cables_render_meshlets           "0"
-        r_particle_max_detail_level                 "1"      // The maximum detail level of particle to create.                  [def: "3"]
-        r_particle_max_draw_distance                "300000" // Lower = less particle range, more FPS, dont go below this value it doesnt draw trooper hp bar,
-        r_particle_max_texture_layers               "4"      // Anything below 4 will make infernus afterburn, paige fire, and drifter's passive look very weird and blocky [def: "-1"]
-        r_particle_min_timestep                     "0.001"
-        r_particle_mixed_resolution_viewstart       "800"
-        r_particle_model_new8                       "0"  // Disables newer particle models. [def: "1"]
-        r_particle_model_per_thread_count           "32" // I believe it is how many particle models a thread is allowed to handle.  [def: "32"]
-        r_particle_skip_postsim                     "1"  // Not entirely sure what it does, going off of the name I'd imagine it skips the post simulation, this is a testvar [def: "false"]
-        r_physics_particle_op_spawn_scale           "0"  // Prevents physics-based particle spawns.                          [def: "1"]
-        r_world_wind_strength                       "0"  // Disables wind effects, cosmetic only.                            [def: "40"]
+        particle_cluster_nodraw                  "0"    // Skips drawing particle “clusters”/grouped particle batches (performance, fewer small effects). [def: "0"]
+        particle_cluster_use_collision_hulls     "true" // REPLICATED CONVAR, MIGHT NEED TO MATCH WITH SERVER
+        r_RainParticleDensity                    "0"    // Density of Particle Rain 0-1.                                    [def: "1"]
+        r_citadel_screenspace_particles_full_res "0"
+        r_draw_particle_children_with_parents    "0"     // I believe this handles the drawing of little visual flourish particles. [def: "-1"]
+        r_drawparticles                          "true"  // default: true - might change to false again
+        r_limit_particle_job_duration            "1"     // Seems to help with particle clutter, although I am not sure.             [def: "false"]
+        r_particle_batch_collections             "true"  // Batches collections of particles, typically batch rendering is faster so this is set to true. [def: "false"]
+        r_particle_cables_cast_shadows           "0"     // Disables shadow casting from cable/rope-like particle effects. [def: "1"]
+        r_particle_cables_render                 "false" // default true break lash ult, might need to set back to 1
+        r_particle_cables_render_meshlets        "0"
+        r_particle_max_detail_level              "1"      // The maximum detail level of particle to create.                  [def: "3"]
+        r_particle_max_draw_distance             "300000" // Lower = less particle range, more FPS, dont go below this value it doesnt draw trooper hp bar,
+        r_particle_max_texture_layers            "4"      // Anything below 4 will make infernus afterburn, paige fire, and drifter's passive look very weird and blocky [def: "-1"]
+        r_particle_min_timestep                  "0.001"
+        r_particle_mixed_resolution_viewstart    "800"
+        r_particle_model_new8                    "0"  // Disables newer particle models. [def: "1"]
+        r_particle_model_per_thread_count        "32" // I believe it is how many particle models a thread is allowed to handle.  [def: "32"]
+        r_particle_skip_postsim                  "1"  // Not entirely sure what it does, going off of the name I'd imagine it skips the post simulation, this is a testvar [def: "false"]
+        r_physics_particle_op_spawn_scale        "0"  // Prevents physics-based particle spawns.                          [def: "1"]
+        r_world_wind_strength                    "0"  // Disables wind effects, cosmetic only.                            [def: "40"]
 
         // ================ Lod & Culling ================
         // r_propsmaxdist                           "100"  // default: 1200
@@ -921,10 +921,10 @@ GameInfo
         citadel_commend_toast_seconds             "0"
         citadel_hideout_enable_testing_tools      "true" // default false doesnt work
         citadel_match_details_lane_stats_time     "360"
-        cl_batch_entity_list_ops_during_latch     "1"     // Batch entity list adds / removes while latching interpolated variables to avoid mutex contention.    [def: "false"]
-        cl_interp_parallel                        "1"     // Run interpolation in parallel for entities with no children.     [def: "false"]
+        cl_batch_entity_list_ops_during_latch     "1"    // Batch entity list adds / removes while latching interpolated variables to avoid mutex contention.    [def: "false"]
+        cl_interp_parallel                        "1"    // Run interpolation in parallel for entities with no children.     [def: "false"]
         cl_phys_enabled                           "true" // You can disable physics and might see an improvement in framerate, however a lot will be buggy.   [def: "true"]
-        cl_phys_networked_start_sleep             "true"  // try on and off, this is probably what causing result screen to pop up when idling
+        cl_phys_networked_start_sleep             "true" // try on and off, this is probably what causing result screen to pop up when idling
         cl_phys_sleep_enable                      "1"
         cl_phys_timescale                         "1"     // [FPS IMPACT] 0=Disable physics (max FPS) | 1=Normal physics | Lower = slower physics, less CPU
         cl_physics_highlight_active               "0"     // Turns on the absbox for all active physics objects.  0 : un-highlight.

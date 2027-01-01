@@ -13,7 +13,7 @@
 //         /!#%|'-_- '\%k*|
 //     o   |*@/        \_/
 //         \)&|
-// OptimizationLock Ver. 4.2 by Sqooky with help from others <3
+// OptimizationLock Ver. 4.3 by Sqooky with help from others <3
 
 // Launch Options
 // Please experiemnt with -dx11 or -vulkan
@@ -300,8 +300,8 @@ GameInfo
     {
         BetaUniverse
         {
-            FakeLag            "40"
-            FakeLoss           ".1"
+            FakeLag  "40"
+            FakeLoss ".1"
             //FakeReorderPct   "0.05"
             //FakeReorderDelay "10"
             //FakeJitter       "low"
@@ -316,32 +316,50 @@ GameInfo
 
     RenderSystem
     {
-        GraphicsPipelineLibrary               "1"                       // default: "1"                       | This seemed to discard precompiled shaders when set to 0
-        IndexBufferPoolSizeMB                 "128"                     // default: "32"                      | Not fully sure, in cs2 this is 64
-        LowLatency                            "1"                       // default: "1"
-        MinStreamingPoolSizeMB                "500"                     // default: "1024"                    | In CS2 this is 500, not sure why
-        MinStreamingPoolSizeMBTools           "2048"                    // default: "2048"
-        SwapChainSampleableDepth              "1"                       // default: "1"
-        Use32BitDepthBuffer                   "0"                       // default: "0"
-        Use32BitDepthBufferWithoutStencil     "0"                       // default: "0"
-        UseReverseDepth                       "1"                       // default: "1"                       | Also not fully sure.
-        VulkanAdditionalShaderCache           "vulkan_shader_cache.foz" // default: "vulkan_shader_cache.foz" | Shader cache file
-        VulkanDefrag                          "1"                       // default: "1"
-        VulkanMutableSwapchain                "1"                       // default: "1"
-        VulkanOnlyTestProbability             "0"                       // default: "0"                       | Jasper said that "[when set to 1] this makes users have a 1% chance of using Vulkan"
-        VulkanOnly_Linux                      "1"                       // default: "1"
-        VulkanRequireDescriptorIndexing       "1"                       // default: "1"                       | Setting this command to zero causes my wayland compositor to crash upon launching the game. I would imagine don't fiddle with it
-        VulkanRequireSubgroupWaveOpSupport    "1"                       // default: "1"
-        VulkanStagingPMBSizeLimitMB           "768"                     //                                    | Jasper (my beloved) said to not mess withthis
-        VulkanSteamAppShaderCache             "1"                       // default: "1"
-        VulkanSteamDownloadedShaderCache      "1"                       // default: "1"
-        VulkanSteamShaderCache                "1"                       // default: "1"
-        MaxPreloadTextureResolution           "0"                       //                                    | this stems from the dll so you can assume that there is no default value.
-        AllowPartialMipChainImmediateTexLoads "1"                       //
-        ExecuteQueuedCommandBuffers           "0"                       //
-        VulkanRequireSM6                      "false"                   //
-        MinDXLevel                            "80"                      //
 
+        VulkanAdditionalShaderCache "vulkan_shader_cache.foz" // default: "vulkan_shader_cache.foz" | Shader cache file. Putting this above to not mess up formatting
+
+        AllowPartialMipChainImmediateTexLoads "1"     // default: "false"
+        ExecuteQueuedCommandBuffers           "0"     // default: ""
+        GraphicsPipelineLibrary               "1"     // default: "1"    | This seemed to discard precompiled shaders when set to 0
+        IndexBufferPoolSizeMB                 "128"   // default: "32"   | Not fully sure, in cs2 this is 64
+        LowLatency                            "1"     // default: "1"
+        MaxPreloadTextureResolution           "0"     // default: "512"  | this stems from the dll so you can assume that there is no default value.
+        MinDXLevel                            "80"    // default: ""
+        MinStreamingPoolSizeMB                "500"   // default: "1024" | In CS2 this is 500, not sure why
+        MinStreamingPoolSizeMBTools           "2048"  // default: "2048"
+        SheetCacheTextureCols                 "2048"  // default: "512"  | Setting these too low crashes the game
+        SheetCacheTextureRows                 "2048"  // default: "1024" | ^
+        SwapChainSampleableDepth              "1"     // default: "1"
+        Use32BitDepthBuffer                   "0"     // default: "0"
+        Use32BitDepthBufferWithoutStencil     "0"     // default: "0"
+        UseReverseDepth                       "1"     // default: "1"    | Also not fully sure.
+        VulkanDefrag                          "1"     // default: "1"
+        VulkanMutableSwapchain                "1"     // default: "1"
+        VulkanOnlyTestProbability             "0"     // default: "0"    | Jasper said that "[when set to 1] this makes users have a 1% chance of using Vulkan"
+        VulkanOnly_Linux                      "1"     // default: "1"
+        VulkanRequireDescriptorIndexing       "1"     // default: "1"    | Setting this command to zero causes my wayland compositor to crash upon launching the game. I would imagine don't fiddle with it
+        VulkanRequireSM6                      "false" // default: "false"
+        VulkanRequireSubgroupWaveOpSupport    "1"     // default: "1"
+        VulkanStagingPMBSizeLimitMB           "768"   // default: "256"  | Jasper (my beloved) said to not mess withthis
+        VulkanSteamAppShaderCache             "1"     // default: "1"
+        VulkanSteamDownloadedShaderCache      "1"     // default: "1"
+        VulkanSteamShaderCache                "1"     // default: "1"
+
+        // --- TODO Test later ---
+        // AllowPartialMipChainImmediateTexLoads "0"
+        // IndexBufferPoolSizeMB                 "0"
+        // LowLatency                            "0"
+        // MaxPreloadTextureResolution           "0"
+        // MinStreamingPoolSizeMB                "0"
+        // MinStreamingPoolSizeMBTools           "0"
+        // ReserveMemoryForNonTextureUseMB       "0"
+        // SetInitialStreamingPoolSizeFromBudget "0"
+        // SwapChainSampleableStencil            "0"
+        // Use32BitDepthBuffer                   "0"
+        // Use32BitDepthBufferWithoutStencil     "0"
+        // UseHardwareGammaRamp                  "0"
+        // UseReverseDepth                       "0"
     }
 
     NVNGX
@@ -614,8 +632,8 @@ GameInfo
             // CompressMipsOnDisk       "1"
             // Compressor               "lz4"
             // PublicToolsDefaultMaxRes "2048"
-            AllowNP2Textures            "1"
-            AllowPanoramaMipGeneration  "1"
+            AllowNP2Textures           "1"
+            AllowPanoramaMipGeneration "1"
         }
     }
 
@@ -643,12 +661,12 @@ GameInfo
 
         //================= In The Worldrenderer.dll or cs2 =================
         // EnvironmentMapPreviewFormat "RGBA16161616F" // This is from CS2 where it is also commented out. I would imagine setting it enables HDR of some format considering this is the integer HDR format, but I do not have an HDR monitor to test
-        AggregateInstanceStream        "1"             // This from the dll, no default
-        AggregateRTProxyDesc           "1"             // This from the dll, no default
-        AggregateSceneObjectDesc       "1"             // This from the dll, no default
-        AggregateVertexColorStream     "1"             // This from the dll, no default
-        EnvironmentMapCacheSize        "1024"          //
-        LPVEdgeBlending                "0"             // Don't apply the edge fade distance to LPV bounds, we don't blend LPVs in CS2 shaders
+        AggregateInstanceStream    "1"    // This from the dll, no default
+        AggregateRTProxyDesc       "1"    // This from the dll, no default
+        AggregateSceneObjectDesc   "1"    // This from the dll, no default
+        AggregateVertexColorStream "1"    // This from the dll, no default
+        EnvironmentMapCacheSize    "1024" //
+        LPVEdgeBlending            "0"    // Don't apply the edge fade distance to LPV bounds, we don't blend LPVs in CS2 shaders
 
     }
 
@@ -750,19 +768,18 @@ GameInfo
         PET_SupportFadingOpaqueModels        "1"
 
         //================= In Particles.dll =================
-        EnableMixedResolution         "1" // dll var, default unknown
-        BindlessParticleShader        "1" //
-        Budget_ActualTraces           "1" //
-        Budget_RenderUS               "1" //
-        Budget_SimulationUS           "1" //
-        Budget_InterectionTests       "1" //
-        MPropertyFlattenIntoParentRow "1" //
-        ParticleTraceOffsetOnlyHit    "1" //
-        ParticlesFoggedByDefault      "0" //
-        PerVertexLighting             "0" //
-        PostSimulate                  "0" //
+        EnableMixedResolution         "1"    // dll var, default unknown
+        MPropertyFlattenIntoParentRow "1"    //
+        ParticleTraceOffsetOnlyHit    "1"    //
+        ParticlesFoggedByDefault      "0"    //
+        PerVertexLighting             "0"    //
+        PostSimulate                  "0"    //
+        GPUParticles                  "true" // default: "false"
+
+
+
+
         //GameSupportsLegacyShaders   "1" // this breaks paige, drifter, and infernus' particles. I don't know why
-        GPUParticles                  "1" //
         MixedResolution
         {
             Slices "16"
@@ -779,7 +796,7 @@ GameInfo
         //      If you would like to donate as a means of showing thanks I have a kofi.     \\
         //      https://ko-fi.com/sqooky                                                    \\
 
-        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.2 -------- \\
+        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.3 -------- \\
         // The github is here https://github.com/Sqooky/OptimizationLock  \\
         // In-Depth Tutorial: https://www.youtube.com/watch?v=zC3wBYY98vU \\
         // The gamebanana:https://gamebanana.com/mods/656341 (it's usually behind, please check the github) \\
@@ -789,31 +806,36 @@ GameInfo
 
         // ================ Preferences ================
         // --- 0. IMPORTANT ---
-        // citadel_in_world_item_panel_dpi              "0"     // default: "2"     | This controls the quality of the text above soul pickups, so boxes, golden statues, and soul orbs. Higher values mean better quality, lower means worse.
-        // mm_prefer_solo_only                          "true"  // default: "false" | If I understand what this command does, this command controls whether or not you are matched with other solo queue players. For me this dramatically improved the solo queue performance but I am not sure if that is placebo.
-        //citadel_per_weapon_per_surface_impact_effects "false" // default: "true"  | Reduces the visuals for bullet tracers. This will disable the radius of yamato right click.
-        //citadel_always_show_active_hud_stats          "true"  // default: "false" | makes it so that the active stats are always visible
-        citadel_camera_use_vmdl_flatten_vertical        "true"  // default: "true"  | Setting this command to false should improve responsiveness of mouse input but makes Rem, Venator, AND ESPICIALLY RAT KING's cameras move downwards when aiming down scope. Not exactly a dealbreaker but might be undesirable for some.
-        citadel_portrait_world_renderer_off             "false" // default: "false" | Disables character models in shop and endgame screen
-        citadel_trooper_glow_disabled                   "true"     // default: "false"     | true = Disable friendly/enemy minion glow.
-        cl_phys_enabled                                 "true"  // default: "true"  | Disables all physics. This means ragdolls just maintain the last pose and boxes don't fall over
-        lb_enable_dynamic_lights                        "true"  // default: "1"     | SET THIS TO TRUE TO MAKE HERO PORTRAITS HAVE COLOR IN THE SHOP AND ENDGAME *Disables dynamic lights eg. walker, shop, tp, character abilities etc. (hero silhouettes go dark in menus as a side effect)
-        r_citadel_enable_pano_world_blur                "true"  // default: "true"  | This command disables the blur in the shop and improves the performance of the shop DRAMATICALLY however it can cause visual issues with the pause menu on nvidia systems running vulkan. Please experiment.
-        r_particle_explicit_fetch                       "false" // default: "false" | I believe this improves performance but will make soul orbs a bit difficult to see
-        r_particle_max_size_cull                        "900"   // default: "1200"  | Particle systems larger than this in every dimension skip culling to save CPU.  They will be drawn anyway. // So particle culling is handled by the CPU in deadlock, if you have GPU overhead to spare, consider lowering this value.
-        r_size_cull_threshold                           "0.9"   // default: "0.8"   | This will control the distance trooper healthbars and boxes stop rendering *Culls small objects sooner based on screen size threshold (higher = more culling).
-        sc_screen_size_lod_scale_override               "0.55"  // default: "-1"    | Controls LOD scale. Lower values will make sinners and playermodels look worse "my sinner's lights are little triangles"
-        steam_inputhandler_enabled                      "true"  // default: "true"  | This disables controller support when set to false. Setting to false should improve performance if you're not on a steam deck, but some people are, and I don't want an influx of "why no work with controller"
-        citadel_use_pvs_for_players                     "false"  // default: "false"  | This is a weird command, it will cause players to be culled at certain distances, which can be undesirable if trying to hyperline or snipe on vindicta. For that reason it has been disabled, although if you don't need to shoot people from stupidly far away you should set it to true.
+        citadel_camera_use_vmdl_flatten_vertical      "true"  // default: "true"  | Setting this command to false should improve responsiveness of mouse input but makes Rem, Venator, AND ESPICIALLY RAT KING's cameras move downwards when aiming down scope. Not exactly a dealbreaker but might be undesirable for some.
+        citadel_per_weapon_per_surface_impact_effects "true"  // default: "true"  | Reduces the visuals for bullet tracers. This will disable the radius of yamato right click.
+        citadel_portrait_world_renderer_off           "false" // default: "false" | Disables character models in shop and endgame screen
+        citadel_trooper_glow_disabled                 "true"  // default: "false" | true = Disable friendly/enemy minion glow.
+        citadel_use_pvs_for_players                   "false" // default: "false" | This is a weird command, it will cause players to be culled at certain distances, which can be undesirable if trying to hyperline or snipe on vindicta. For that reason it has been disabled, although if you don't need to shoot people from stupidly far away you should set it to true.
+        cl_phys_enabled                               "true"  // default: "true"  | Disables all physics. This means ragdolls just maintain the last pose and boxes don't fall over
+        mat_colorcorrection                           "1"     // default: "1"     | Disables/ Enables color correction (game looks less vibrant when off).
+        r_particle_max_size_cull                      "900"   // default: "1200"  | Particle systems larger than this in every dimension skip culling to save CPU.  They will be drawn anyway. // So particle culling is handled by the CPU in deadlock, if you have GPU overhead to spare, consider lowering this value.
+        r_size_cull_threshold                         "0.9"   // default: "0.8"   | This will control the distance trooper healthbars and boxes stop rendering *Culls small objects sooner based on screen size threshold (higher = more culling).
+        sc_screen_size_lod_scale_override             "0.55"  // default: "-1"    | Controls LOD scale. Lower values will make sinners and playermodels look worse "my sinner's lights are little triangles"
+        steam_inputhandler_enabled                    "true"  // default: "true"  | This disables controller support when set to false. Setting to false should improve performance if you're not on a steam deck, but some people are, and I don't want an influx of "why no work with controller"
 
         // --- Render Distance ---
-        r_farz       "6800" // default: "-1"    | This controls the far clipping plane, ie building/player popin
-        r_mapextents "6800" // default: "16384" | Far clipping plane, this will make buildings pop in and out
+        // Both of these commands control the render distance of far away geometry although r_farz will overwrite r_mapextents. You should set them to the same value.
+        r_farz       "6800" // default: "-1"    | Both these commands work similarly to minecraft's render distance in that they control the distance at which the game renders.
+        r_mapextents "6800" // default: "16384" | Higher values mean you can see more, but performance will be worse.
 
         // --- Enemy Health Bar Minor Tweaks ---
         // citadel_unit_status_delta_decay_delay  "0"   // default: "0.5"  | The delay between doing damage and havin the yellow damage indicator appear
         // citadel_unit_status_delta_decay_rate   "10"  // default: "0.5"  | How quickly the yellow "you're dealing damage" indicator fades
         // citadel_unit_status_recent_damage_time "inf" // default: "0.25" | how long to show someone's numerical health value when you shoot them. Inf means infinite, but will cause the healthbar to jiggle/shake forever.
+
+        // --- Networking commands ---
+        // These commands all should improve network latency and make the game feel more responsive but your mileage may vary. Please test these on your own machines
+        // cl_poll_network_early                        "1"
+        // cl_tickpacket_desired_queuelength            "0"
+        // cl_clock_buffer_ticks                        "0"
+        // cl_async_usercmd_send                        "true"
+        // always_perform_full_spatial_partition_update "0"
+        // mm_prefer_solo_only                         "true"  // default: "false"  | If I understand what this command does, this command controls whether or not you are matched with other solo queue players. For me this dramatically improved the solo queue performance but I am not sure if that is placebo.
 
         // --- 1. Outlines ---
         citadel_boss_glow_disabled                  "1"    // default: "0"    | Disables boss and walker glow/highlight effect.
@@ -826,57 +848,39 @@ GameInfo
 
         // --- 3. HUD ---
         // panorama_render_target_cache_max_size        "134217728" // default: "31457280" | This should increase the panorama cache size by 4x, needs more testing
-        panorama_min_comp_layer_cache_cost              "0"         // default: "4096"     | Minimum size of a hud element before the game caches it. Setting it to zero means EVERYTHING is cached. This does have the unfortunate effect of raising vram usage by about 300mb
-        citadel_damage_report_enable                    "1"         // default: "1"        | Enables/Disables incoming/outgoing damage tab (tuning this off is very questionable but okay).
-        citadel_damage_text_batching_window_ability     "1000"      //                     | How long to wait until batching damage text.
-        citadel_distance_mouse_move_for_minimap_drawing "1"         // default: "15"       | this command makes drawing on the minimap more precise so you can actually doodle on it :D makes me happy
-        citadel_hideout_ball_show_juggle_count          "1"         // default: "0"        | Shows a fun juggle count minigame for hideout ball.
-        citadel_hideout_ball_show_juggle_fx             "1"         // default: "0"        | Shows juggle visual FX for hideout ball minigame.
-        citadel_hud_objective_health_debug_show_midboss "false"     // default: "false"    | This makes midboss' health bar visible whenever it's able to be rendered. I like it, you might not
-        citadel_hud_objective_health_enabled            "2"         // default: "2"        | 0=Off, 1=Shrines, 2=T1/T2, 3=Barracks.
-        citadel_minimap_trooper_size                    "2"         // default: "3"        | The size of the white dots that are troopers on the minimap
-        citadel_show_minimap_reveal_indicators          "true"      //                     | idk yet
-        citadel_show_old_neutral_camp_icons             "false"     //                     | idk yet
-        citadel_unit_status_old_update_rate             "15"        // default: "30"       | How frequently health bars can update. Lowering it should improve performance
-        citadel_unit_status_single_bar_mode             "false"     // default: "false"    | This makes the v2 halth bar be one bar as opposed to multiple, which I find more easily readable
-        citadel_unit_status_stamina_low_pips            "7"         // default: "3"        | below this threshold stamina is permanantly visble
-        minimap_trooper_update_rate_hz                  "2"         // default: "5"        | How many times a second the icons for troopers are updated on the minimap
-        panorama_comp_layer_lru_lifetime                "4"         // default: "1"        | This should keep panorama caches loaded for longer so the game can use them more frequently.
-        v8_maximum_heap_size_mb                         "1024"      //                     | This should double the amount of cache used by the ingame hud, so less stutter! Yay!
-        citadel_unit_status_hide_names                  "true"      // default: "false"    | This should hide playernames from health bars.
+        panorama_min_comp_layer_cache_cost              "0"     // default: "4096"     | Minimum size of a hud element before the game caches it. Setting it to zero means EVERYTHING is cached. This does have the unfortunate effect of raising vram usage by about 300mb
+        citadel_damage_report_enable                    "1"     // default: "1"        | Enables/Disables incoming/outgoing damage tab (tuning this off is very questionable but okay).
+        citadel_hud_objective_health_debug_show_midboss "false" // default: "false"    | This makes midboss' health bar visible whenever it's able to be rendered. I like it, you might not
+        citadel_hud_objective_health_enabled            "2"     // default: "2"        | 0=Off, 1=Shrines, 2=T1/T2, 3=Barracks.
+        citadel_minimap_trooper_size                    "2"     // default: "3"        | The size of the white dots that are troopers on the minimap
+        minimap_trooper_update_rate_hz                  "2"     // default: "5"        | How many times a second the icons for troopers are updated on the minimap
+        panorama_comp_layer_lru_lifetime                "4"     // default: "1"        | This should keep panorama caches loaded for longer so the game can use them more frequently.
+        v8_maximum_heap_size_mb                         "1024"  // default: "512"      | This should double the amount of cache used by the ingame hud, so less stutter! Yay!
+        citadel_unit_status_hide_names                  "true"  // default: "false"    | This should hide playernames from health bars.
 
-        // --- 4. Lighting & Shadows ---
-        lb_enable_stationary_lights "false" // default: "1" | *Disables stationary lights (map looks flatter but more performant).
+        // --- Lighting & Shadows ---
+        lb_enable_stationary_lights "false" // default: "true" | *Disables stationary lights (map looks flatter but more performant).
 
+        // --- Camera Tweaks ---
+        // citadel_camera_listening_offset          "-1"    // default: "0"     | To be completely honest I have no idea but I want to test this.
+        citadel_camera_use_vmdl_flatten_horizontal  "false" // default: "true"  | From my understanding of how these commands work, they slightly smooth camera inputs. This should make the camera more responsive?
+        citadel_camera_wobble_disable               "true"  // default: "false" | I believe this disables the camera wobble when heavy melee'd or talking walker/guardian damage. I like it
+        citadel_melee_shake_amplitude               "0"     // default: 0.55    | I believe this properly disables the camera shake on heavy melee
+        citadel_melee_shake_duration                "0"     // default: 0.55    | I believe this properly disables the camera shake on heavy melee
+        engine_accurate_input_processing_delta_time "true"  // default: false   | When true, elapsed time given to the input processing will be the time elapsed since the last input processing. This is only relevant when input is processed multiple times per frame ( i.e. multiple ticks per frame)
+        r_citadel_clip_sphere_min_opacity           "0"     // default: "40"    | Removes the blur from the pinhole camera
 
-        // --- 5. FPS Caps & Minimized Throttling ---
-        engine_low_latency_sleep_after_client_tick "false" // default: "false" | When r_low_latency is enabled, this moves the low latency sleep on tick frames to happen after client simulation.
-        panorama_max_fps                           "30"    // default: "120"   | Menu FPS.
-        panorama_max_overlay_fps                   "30"    // default: "60"    | Fps In the settings/esc menu.
-
-        // --- 6. Camera Tweaks ---
-        // citadel_camera_listening_offset          "-1"    // default: "0"    | To be completely honest I have no idea but I want to test this.
-        citadel_camera_soft_collision_angle         "75"    // default: "75"
-        citadel_camera_use_vmdl_flatten_horizontal  "false" // default: "true" | From my understanding of how these commands work, they slightly smooth camera inputs. This should make the camera more responsive?
-        citadel_camera_wobble_disable               "true"  //                 | I believe this disables the camera wobble when heavy melee'd or talking walker/guardian damage. I like it
-        citadel_melee_shake_amplitude               "0"     // default: 0.55   | I believe this properly disables the camera shake on heavy melee
-        citadel_melee_shake_duration                "0"     // default: 0.55   | I believe this properly disables the camera shake on heavy melee
-        engine_accurate_input_processing_delta_time "true"  // default: false  | When true, elapsed time given to the input processing will be the time elapsed since the last input processing. This is only relevant when input is processed multiple times per frame ( i.e. multiple ticks per frame)
-        r_citadel_clip_sphere_min_opacity           "0"     // default: "40"   | Removes the blur from the pinhole camera
-
-        // --- 7. Camera Responsivity Tweaks ---
+        // --- Camera Responsivity Tweaks ---
         cam_idealdelta                          "0"
         cam_ideallag                            "0"
         citadel_camera_height                   "0"
-        citadel_camera_height_ceiling_distance  "0"
-        citadel_camera_listening_offset         "-1"
         citadel_camera_pitch_default            "0"
         citadel_stuck_camera_trace_extra_length "0"
         citadel_tightcamera_alternative         "1"
         nav_edit_use_camera                     "0"
 
-        // --- 8. Texture Quality ---
-        r_texture_budget_threshold     "0.7" // default: "0.8" | Reduce texture memory pool size when this percentage of the budget is full.
+        // --- Texture Quality ---
+        r_texture_budget_threshold     "0.3" // default: "0.8" | Reduce texture memory pool size when this percentage of the budget is full.
         r_texture_budget_update_period "0.5" // default: "0.1" | Time (in seconds) between updating texture memory budget.
         r_texture_stream_mip_bias      "3"   // default: "1"   | Worth adjusting, practically how good your textures will look. If sinners lights are not closing properly lower the value
         r_texturefilteringquality      "0"   //                | Texture filtering, has very low fps impact. 0: Bilinear, 1: Trilinear, 2: Aniso 2x, 3: Aniso 4x, 4: Aniso 8x, 5: Aniso 16x
@@ -923,16 +927,12 @@ GameInfo
 
         // ================ Lighting ================
         cl_retire_low_priority_lights               "1"    // default: "0"     | Replaces/drops low-priority dynamic lights when higher-priority lights are present (helps cap dlight clutter/cost).
-        mat_async_shader_load                       "1"    // default: "0"     | I have no reason to believe the name doesn't match the function
         mat_max_lighting_complexity                 "0"    // default: "8"     | Doesn't seem to do anything but throwing it in for posterity.
         r_citadel_ssao_quality                      "0"    // default: "3"     | SSAO quality level (0 = lowest/off-ish).
-        r_citadel_ssao_thin_occluder_compensation   "0"    // default: "0.5"   | Disables special handling for thin occluders in SSAO (cheaper).
         r_citadel_sun_shadow_slope_scale_depth_bias "0"    // default: "3.54"  | \\
-        r_distancefield_enable                      "1"    // default: "1"     | Disables/ Enables distance-field system (used by some lighting/shadowing/occlusion features).
-        r_lightmap_bicubic_filtering                "1"    // default: "1"     | Enables bicubic filtering on lightmaps.
+        r_distancefield_enable                      "0"    // default: "1"     | Disables/ Enables distance-field system (used by some lighting/shadowing/occlusion features).
         r_lightmap_size                             "2048" // default: "65536" | Maximum lightmap resolution..
         r_lightmap_size_directional_irradiance      "0"    // default: "-1"    | Sets directional irradiance lightmap data size (lower = less detail) (-1 = uses value of r_lightmap_size ).
-        r_multiscattering                           "1"    // default: "1"     | Enables multi-scattering lighting approximation.
         r_rendersun                                 "0"    // default: "1"     | Disables sun lighting.
         r_ssao                                      "0"    // default: "1"     | Disables screen-space ambient occlusion.
         r_ssao_strength                             "0"    // default: "1.2"   | AO strength multiplier (0 = no AO contribution).
@@ -951,7 +951,6 @@ GameInfo
 
         // ================ Visual Clarity ================
         cl_show_splashes                     "0"     // default: "1"    | Disables splash effects (water/impact splashes).
-        mat_colorcorrection                  "1"     // default: "1"    | Disables/ Enables color correction (game looks less vibrant when off).
         r_character_decal_resolution         "4"     // default: "1024" | Resolution of character decal textures.
         r_depth_of_field                     "0"     // default: "1"    | Disables depth of field.
         r_effects_bloom                      "0"     // default: "1"    | Disables effects bloom.
@@ -968,29 +967,23 @@ GameInfo
         // Don't mess with network commands yet
         // cl_async_usercmd_send "true" // default: "false" | Makes the client send updates asyncronously I belive. Seems to smooth over network jank, although you will need to remove it from lower down in the gameinfo.gi
         // cl_updaterate         "128"  // default: "128"   | Client snapshot update rate requested from the server (higher = more frequent updates).
-        // cl_interp             "0.01" // default: 0       | Client-side interpolation time (smoothing delay) for rendering other players/entities.
         // cl_interp_ratio       "1"    // default: "0"     | Multiplier that affects interpolation time (often cl_interp_ratio / cl_updaterate).
-        // cl_smoothtime         "0.01" // default: "0.2"   | Smooth client's view after prediction error over this many seconds (Lower = snappier but more abrupt, higher = smoother but floaty).
         // cl_resend             "15"   // default: "0.5"   | Delay in seconds between reconnect attempts (higher = less frequent, helps avoid kicks/timeouts on unstable connections).
 
         // ================ System Related ================
         // Chances are these don't matter so you can ignore them
-        // battery_saver         "0"    // default: "0" | Disables battery saver mode (no automatic throttling).
-        // cpu_level             "1"    // default: "2" | CPU level.
-        // enable_priority_boost "true" //
-        // gpu_mem_level         "1"    // default: "2" | GPU Memory level.
+        // cpu_level     "1" // default: "2" | CPU level.
+        // gpu_mem_level "1" // default: "2" | GPU Memory level.
 
         // ================ Particles ================
         // r_particle_mixed_resolution_viewstart "16"      // default: "500"   | I don't know if this does anything but I didn't notice anything terrible out the gate and lowering particle resolution can't hurt
-        //r_particle_timescale                   "1"       // default: "1"     | Speeds up particle simulation, thus making them end sooner, however this causes visual desyncs, most notably with big effects that last a while such as infernus ult. Please tweak this to what you are comfortable with.
-        cl_aggregate_particles                   "true"    // default: "false" | Doesn't seem to cause any issues but a benchmark proper should be conducted
+        // r_particle_timescale                  "1"       // default: "1"     | Speeds up particle simulation, thus making them end sooner, however this causes visual desyncs, most notably with big effects that last a while such as infernus ult. Please tweak this to what you are comfortable with.
         cl_particle_batch_mode                   "1"       // default: "1"     | Has a range of 1 or 2, 2 will make celeste's auto rebound look weird and 0 will make them not batch
         cl_particle_fallback_base                "5"       // default: "0"     | Base for falling back to cheaper effects under load.
         cl_particle_fallback_multiplier          "10"      // default: "0"     | Multiplier for falling back to cheaper effects under load.
         cl_particle_sim_fallback_base_multiplier "100"     // default: "5"     | How aggressive the switch to fallbacks will be depending on how far over the cl_particle_sim_fallback_threshold_ms the sim time is.  Higher numbers are more aggressive.
         cl_particle_sim_fallback_threshold_ms    "1"       // default: "6"     | Amount of simulation time that can elapse before new systems start falling back to cheaper versions
         r_citadel_disable_particle_lights        "true"    // default: "false" | Disables all lighting effects from particles. Thank you Dohn VALVe for pushing and telling me about this command, I love you
-        r_citadel_screenspace_particles_full_res "true"    // default: "true"  | Render screen space particles at full resolution. This could introduce readability issues but should be fine.
         r_draw_particle_children_with_parents    "1"       // default: "-1"    | I believe this handles the drawing of little visual flourish particles.
         r_limit_particle_job_duration            "true"    // default: "false" | Seems to help with particle clutter, although I am not sure.
         r_particle_allowprerender                "true"    // default: "true"  | I imagine it renders particles prematurely, which we do not care for.
@@ -1005,31 +998,26 @@ GameInfo
         r_world_wind_strength                    "0"       // default: "40"    | Disables wind effects, cosmetic only.
 
         // ================ Lod & Culling ================
-        // sc_instanced_mesh_size_cull_bias     "10"    // default: "1.5"   | Bias for size culling of instanced meshes
-        //mat_viewportscale                     "0.01"  // default: "1"     | Scale down the main viewport I belive this gets overwritten by video.txt
-        //sc_instanced_mesh_lod_bias            "0.001" // default: "1.25"  | Bias for LOD selection of instanced mesh
-        //sc_instanced_mesh_lod_bias_shadow     "0.001" // default: "1.75"  | Bias for LOD selection of instanced meshes in shadowmaps
-        sc_aggregate_bvh_threshold              "256"   // default: "128"   | Not fully sure what these do. Don't change them.
-        sc_allow_dithered_lod                   "false" // default: "true"  | Pretty sure this just turns dithering off for when switching between lods. Isn't a big deal
-        sc_instanced_mesh_motion_vectors        "0"     // default: "1"     | Set 1 if you use motion blur
-        sc_instanced_mesh_size_cull_bias_shadow "10"    // default: "2"     | Bias for size culling instanced meshes in shadowmaps
-        sc_layer_batch_threshold                "256"   //                  | Not fully sure what these do. Don't change them.                 [default: "128"]
-        sc_layer_batch_threshold_fullsort       "120"   // default: "80"    | Not sure what these do. Jasper said to leave them at default
+        // sc_instanced_mesh_size_cull_bias     "10"    // default: "1.5"  | Bias for size culling of instanced meshes
+        // mat_viewportscale                    "0.01"  // default: "1"    | Scale down the main viewport I belive this gets overwritten by video.txt
+        // sc_instanced_mesh_lod_bias           "0.001" // default: "1.25" | Bias for LOD selection of instanced mesh
+        // sc_instanced_mesh_lod_bias_shadow    "0.001" // default: "1.75" | Bias for LOD selection of instanced meshes in shadowmaps
+        sc_aggregate_bvh_threshold              "256"   // default: "128"  | Not fully sure what these do. Don't change them.
+        sc_allow_dithered_lod                   "false" // default: "true" | Pretty sure this just turns dithering off for when switching between lods. Isn't a big deal
+        sc_instanced_mesh_motion_vectors        "0"     // default: "1"    | Set 1 if you use motion blur
+        sc_instanced_mesh_size_cull_bias_shadow "10"    // default: "2"    | Bias for size culling instanced meshes in shadowmaps
+        sc_layer_batch_threshold                "256"   // default: "128"  | Not fully sure what these do. Don't change them.
+        sc_layer_batch_threshold_fullsort       "200"   // default: "80"   | Not sure what these do. Jasper said to leave them at default
 
         // ================ Rendering Stuff ================
-        // sc_aggregate_indirect_draw_compaction_threshold "1"     // default: "8"    | Need to test
-        //r_force_zprepass                                 "0"     // default: "-1"   | 0: Force z prepass off. 1: Force on. -1: Don't force With my understanding of how zprepasses work this should reduce cpu usage if set to zero, but that's under the assumption that valve's implementation isn't properly optimized. Please play with this. Your mileage may vary.
-        //sc_aggregate_render_mesh_shader                  "true"  // default: "true" | Using mesh shaders if available instead of drawcalls. Should be cheaper
-        //sc_aggregate_rtproxy_instanced_geo               "false" //
-        //sc_aggregate_rtproxy_unique_geo                  "false" //
-        citadel_video_preset                               "9"     // default: "3"
-        r_citadel_gpu_culling                              "true"  // default: "true" | The game barely uses the gpu so this is a win
-        r_vma_defrag_algorithm                             "0"     // default: "1"    | Should speed up vulkan defragging, which could increase performance if you're  getting bad performance the longer a match goes on
-        rtx_dynamic_blas                                   "false" // default: "true" | Don't think that raytracing is used, but I'm making sure
-        rtx_dynamic_blas_caching                           "true"  // default: "true"
-        rtx_force_default_hitgroup                         "true"  // default: "false"
-        rtx_texture_resolution                             "64"    // default: "true"
-        sc_instanced_mesh_opaque_fade                      "false" // default: "true" | Fade meshes? NAH
+        citadel_video_preset          "9"     // default: "3"
+        r_citadel_gpu_culling         "true"  // default: "true" | The game barely uses the gpu so this is a win
+        r_vma_defrag_algorithm        "0"     // default: "1"    | Should speed up vulkan defragging, which could increase performance if you're  getting bad performance the longer a match goes on
+        rtx_dynamic_blas              "false" // default: "true" | Don't think that raytracing is used, but I'm making sure
+        rtx_dynamic_blas_caching      "true"  // default: "true"
+        rtx_force_default_hitgroup    "true"  // default: "false"
+        rtx_texture_resolution        "64"    // default: "512"
+        sc_instanced_mesh_opaque_fade "false" // default: "true" | Fade meshes? NAH
 
 
         // ================ Sound ================
@@ -1039,44 +1027,37 @@ GameInfo
 
         // ================ Misc ================
         // Most of the commands here I am unsure of the effects/efficacy of. They are included for posterity.
-        //r_low_latency                                   "0"     // default: "1"     | This acts as the convar which enables low latency, hardware dependent
-        //sc_force_materials_batchable                    "true"  // default: "false" | I would imagine this functions as the variable is named.
-        cc_captiontrace                                   "0"     // default: "1"     | Show missing closecaptions (0 = no, 1 = devconsole, 2 = show in hud)
-        citadel_bullet_shot_offset_fade_time              "0"
-        citadel_show_survey                               "true"
-        citadel_test_ranked_summary                       "true"
-        cl_batch_entity_list_ops_during_latch             "true"  // default: "false" | Batch entity list adds / removes while latching interpolated variables to avoid mutex contention.
-        cl_enable_eye_occlusion                           "false" // default: "true"
-        cl_generate_postdataupdatepreserved               "false" // default: "true"  | Do we update entities when their statuses haven't changed
-        cl_interp_parallel                                "true"  // default: "false" | Run interpolation in parallel for entities with no children.
-        cl_phys_assume_fixed_tick_interval                "true"  // default: "true"  | Assume the client uses a fixed tickrate like the server (which may not always be true)
-        csm_viewmodel_farz                                "1"     //
-        csm_viewmodel_max_shadow_dist                     "1"     //
-        csm_viewmodel_max_visible_dist                    "1"     //
-        csm_viewmodel_nearz                               "512"   //
-        debug_draw_enable                                 "true"  // default: "true"
-        default_fov                                       "0"     //
-        engine_max_ticks_to_simulate                      "2"     // default: "-1"    | Max number of ticks to simulate per frame, after which simulation will start to slow down compared to real time.
-        r_async_compute_fog                               "true"  // default: "false" | Just whether to asyncroniously render fog
-        r_citadel_depth_prepass_dynamic_objects           "false" // default: "true"  | Should be not prepassing entities that move
-        r_citadel_glow_health_bar_debug                   "false" // default: "true"  | This seems to be a command controlling the rendering of a debug tool. Seeing as its inclusion doesn't benefit us I have disabled it
-        r_citadel_gpu_preview_denoise_passes              "0"     // default: "3"
-        r_drawropes                                       "false" // default: "true"
-        r_drawtracers_firstperson                         "false" // default: "true"
-        r_drawviewmodel                                   "false" // default: "true"
-        r_enable_rigid_animation                          "false" // default: "true"
-        r_hair_ao                                         "0"     // default: "1"     | Disables hair ambient occlusion/shading pass.
-        r_max_portal_render_targets                       "2"     // default: "0"     | Maxium number of Doorman doors to allow rendering. This will cause visual bugs when set to 1, either set it to 2 or 0 to disable them.
-        r_particle_model_new                              "false" // default: "false" | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
-        r_particle_model_new8                             "false" // default: "true"  | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
-        r_particle_newinput                               "true"  //
-        r_pixelvisibility_partial                         "false" // default: "true"  | As far as I am aware this disables the pixel visibility system which should reduce visual fidelity but saves you from drawing a ray (I THINK)
-        r_render_hair                                     "false" // default: "true"
-        r_renderdoc_auto_shader_pdbs                      "false" // default: "true"  | Automatically generate shader debug info on capture.
-        r_skip_precache_validation_check                  "true"  // default: "false" | I believe this checks to see if things are properly cached in a debug context, which we shouldn't need
-        r_strip_invisible_during_sceneobject_update       "1"     // default: "false" | idk ngl
-        sparseshadowtree_leaf_precision_viewmodel         "0"     // default: "0.0005"
-        viewmodel_fov                                     "0"     // default: "54"
+        //r_low_latency                             "0"     // default: "1"      | This acts as the convar which enables low latency, hardware dependent
+        //sc_force_materials_batchable              "true"  // default: "false"  | I would imagine this functions as the variable is named.
+        cc_captiontrace                             "0"     // default: "1"      | Show missing closecaptions (0 = no, 1 = devconsole, 2 = show in hud)
+        citadel_bullet_shot_offset_fade_time        "0"     // default: "0.5"
+        citadel_show_survey                         "true"  // default: "false"  | This enables the "how strong is x survey that the game asks you with every now and again.
+        cl_batch_entity_list_ops_during_latch       "true"  // default: "false"  | Batch entity list adds / removes while latching interpolated variables to avoid mutex contention.
+        cl_generate_postdataupdatepreserved         "false" // default: "true"   | Do we update entities when their statuses haven't changed
+        cl_phys_assume_fixed_tick_interval          "true"  // default: "true"   | Assume the client uses a fixed tickrate like the server (which may not always be true)
+        csm_viewmodel_max_shadow_dist               "1"     // default: "21"
+        csm_viewmodel_max_visible_dist              "1"     // default: "1000"
+        csm_viewmodel_nearz                         "512"   // default: "0.5"
+        default_fov                                 "0"     // default: "70"
+        engine_max_ticks_to_simulate                "2"     // default: "-1"     | Max number of ticks to simulate per frame, after which simulation will start to slow down compared to real time.
+        r_citadel_glow_health_bar_debug             "false" // default: "true"   | This seems to be a command controlling the rendering of a debug tool. Seeing as its inclusion doesn't benefit us I have disabled it
+        r_citadel_gpu_preview_denoise_passes        "0"     // default: "3"
+        r_drawropes                                 "false" // default: "true"
+        r_drawtracers_firstperson                   "false" // default: "true"
+        r_drawviewmodel                             "false" // default: "true"
+        r_enable_rigid_animation                    "false" // default: "true"
+        r_hair_ao                                   "0"     // default: "1"      | Disables hair ambient occlusion/shading pass.
+        r_max_portal_render_targets                 "2"     // default: "0"      | Maxium number of Doorman doors to allow rendering. This will cause visual bugs when set to 1, either set it to 2 or 0 to disable them.
+        r_particle_model_new                        "false" // default: "false"  | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
+        r_particle_model_new8                       "false" // default: "true"   | Jasper stated that these variables aren't used by deadlock so I'm disabling them to be safe :steam_happy:
+        r_particle_newinput                         "true"  // default: "false"
+        r_pixelvisibility_partial                   "false" // default: "true"   | As far as I am aware this disables the pixel visibility system which should reduce visual fidelity but saves you from drawing a ray (I THINK)
+        r_render_hair                               "false" // default: "true"
+        r_renderdoc_auto_shader_pdbs                "false" // default: "true"   | Automatically generate shader debug info on capture.
+        r_skip_precache_validation_check            "true"  // default: "false"  | I believe this checks to see if things are properly cached in a debug context, which we shouldn't need
+        r_strip_invisible_during_sceneobject_update "1"     // default: "false"  | idk ngl
+        sparseshadowtree_leaf_precision_viewmodel   "0"     // default: "0.0005" | (viewmodel) precision for depth compression at SST leaf nodes.
+        viewmodel_fov                               "0"     // default: "54"     | Deadlock doesn't use viewmodels but this is all here to make sure that in the event of there being some dormant code that gets called each render thread, it isn't doing anything of substance.
 
         // ================ Grass ================
         r_grass_end_fade   "0" // default: "300" | When to cull grass when far
@@ -1121,8 +1102,7 @@ GameInfo
         // citadel_orb_debug_draw_state                      "-1"      // default: "-1"    | Gives a debug sphere to the soul orb in the player hideout. I like it.
         // lb_enable_baked_shadows                           "false"   // default: "1"     | *Disables baked shadows (game looks bright if this is on while stationary lights = 1).
         // phys_dynamic_scaling                              "false"   //                  | Makes it so that you can't shoot holiday barrels
-        // ai_disable                                        "1"       // default: "0"     | Both of these commands disable creep animations which means that neutrals and guardians won't move
-        // ai_disabled                                       "1"       // default: "0"
+        // ai_disabled                                       "1"       // default: "0"     | this command disables creep animations which means that neutrals and guardians won't move
         // cam_idealdist                                     "0"
         // citadel_camera_dist                               "0"
         // citadel_camera_height_approach_speed              "0"       //                  | This makes the camera go all black when set to zero. Cool!
@@ -1136,7 +1116,6 @@ GameInfo
         // cl_input_enable_raw_keyboard                      "1"       // default: "0"     | Surprisingly this can cause issues with holding keys after upgrading with alt.
         // cl_particle_max_count                             "1500"    // default: "0"     | Maximum allowed particles. Setting it too low will cause issues. With flooding from the console.
         // cl_particle_sim_fallback_threshold_ms             "0.3"     // default: "6"     | Amount of simulation time that can elapse before new systems start falling back to cheaper versions
-        // cl_phys_enabled                                   "false"   // default: "true"  | You can disable physics and might see an improvement in framerate, however a lot will be buggy.
         // cl_skip_update_animations                         "true"    //                  | Setting this to  true causes models outside of the game world to a-pose. looks cute.
         // gpu_level                                         "1"       //                  | GPU level literally doesn't matter, gets set to 2 in the engine
         // instant_replay                                    "true"    // default: "true"  | enables/disables the replay system. If set to false players will be in the idle animation in replays
@@ -1150,7 +1129,6 @@ GameInfo
         // panorama_worldpanel_update_culling                "true"    // default: "false" | Messes with health bar rendering, the information will be inaccurate unless close to the target if set to true. It is weird.
         // phys_batch_ray_test                               "16"      // default: "0"     | Don't know what this does? shouldn't be needed deadlock doesn't have many physics objects
         // r_citadel_gpu_culling_two_pass                    "false"   // default: "true"  | Setting this to false will cause issues with frametime
-        // r_citadel_npr_force_solid_outline                 "false"   // default: "false" | Causes odd visual bugs with dragons and neutrals when set to true
         // r_citadel_npr_outlines                            "false"   // default: "true"  | Enable the little black outlines on players. Unfortunately this was disabled and no longer works a few months ago.
         // r_citadel_npr_outlines_max_dist                   "1"       // default: "1000"  | Limits outline distance to reduce unnecessary processing.
         // r_citadel_selection_outline2_alpha                "0.2"     // default: "0.8"   | Outlines on enemy players and abilities on a scale of 0-1.
@@ -1171,40 +1149,16 @@ GameInfo
         // r_translucent                                     "false"   //                  | Messes up all particles
         // r_wait_on_present                                 "true"    //                  | Seems to cause frame rate to artificially lower
         // sc_aggregate_gpu_culling_show_culled              "true"    // default: "false" | Debug I think, doesn't seem to do anything
-        // sc_aggregate_render_mesh_shader                   "false"   // default: "true"  | Using mesh shaders if available instead of drawcalls.
         // sc_aggregate_show_outside_vis                     "true"    // default: "false" | This makes the entire map stop rendering
         // sc_disable_procedural_layer_rendering             "false"   // default: "false" | Disables rendering, ie the screen is black.
         // sc_skip_traversal                                 "true"    // default: "false" | Disables rendering, ie the screen is black.
         // sc_throw_away_all_layers                          "true"    // default: "false" | Disables rendering, ie the screen is black.
         // subtick_buttons_enabled                           "true"    //                  | Makes it so people on windows systems cannot move
         // music_hideout_debug_enabled                       "true"    //                  | Doesn't do anything
-        fog_enable                                           "false"
-        volume_fog_enable_jitter                             "false"   //                  | Don't think I can
 
-        // ====================== Commands we cannot change but I want to maintain documentation for ======================
-        // skeleton_instance_lod_optimization      "false"  // default: "false" | Compute LOD mask internally like since 2016, i.e. force all LOD groups' bones to compute
-        // ragdoll_parallel_pose_control           "1"      // default: "0"     | Multithreaded ragdoll handling, better performance (if ragdolls aren't disabled).
-        // r_light_flickering_enabled              "0"      // default: "1"     | Enables light flicker effects where used.
-        // r_decals                                "1"      // default: "2048"  | Maximum number of decals allowed. (lower = fewer bullet holes/blood/impact marks).
-        // r_decals_default_fade_duration          "1"      // default: "3"     | How quickly decals (bullet holes) fade
-        // particle_cluster_use_collision_hulls    "false"  // default: "true"  | Should make particles able to pass through each other. Saves some perf
-        // ent_joint_lines                         "false"  // default: "true"  | These shouldn't be needed?
-        // ent_joint_names                         "false"  // default: "true"
-        // disable_source_soundscape_trace         "true"   // default: "false" | Bypasses lookup of soundscapes for indvidual audio sources when enabled.
-        // animgraph_enable_parallel_op_evaluation "1"      // default: "0"     | Allows animgraph operator evaluation to run in parallel (performance).
-        // animgraph_enable_parallel_preupdate     "1"      // default: "0"     | Allows animgraph pre-update work to run in parallel (performance).
-        // phys_threaded_cloth_bone_update         "1"      // default: "0"     | I am inclined to believe this makes the cloth update threaded
-        // phys_threaded_kinematic_bone_update     "1"      // default: "0"     | I am inclined to believe this makes the cloth kinematics threaded
-        // phys_threaded_transform_update          "1"      // default: "0"     | Same as above
-        // particle_cluster_nodraw                 "1"      // default: "0"     | Skips drawing particle “clusters”/grouped particle batches (performance, fewer small effects).
-        // parallel_perform_invalidate_physics     "false"  // default: "false" | Not sure
-        citadel_npc_force_animate_every_tick       "false"  // default: "true"  | Don't change this, it does what it says on the tin.
-        // citadel_perf_interval_report_s          "100000" // default: "60"    | The interval that we record performance stats to the log at measured in seconds
-        // citadel_hideout_enable_testing_tools    "true"   // default: "false" | Unfortunately this doesn't work
 
         // ====================== Testing Version Commands ======================
         // r_fallback_texture_lod_scale "8"
-        // r_propsmaxdist               "600"
 
         // ================ ai_ Commands ================
         // Not certain if these actually improve performance but they aren't replicated or unable to be overwritten
@@ -1222,14 +1176,12 @@ GameInfo
         ai_motor_max_state_time_active           "0"     //
 
         // ================ citadel_ Commands ================
-        citadel_action_refresh_interval        "0.11"  //
-        citadel_damage_indicator_height        "10"    //
-        citadel_damage_indicator_radius        "1"     //
-        citadel_damage_indicator_width         "10"    //
-        citadel_enable_new_ping_particle       "true"  //
-        citadel_minimap_overlap_scan_distance  "0"     //
-        citadel_player_outline_enemies         "false" //
-        citadel_portrait_unit_ag2_enable       "false" //
+        citadel_action_refresh_interval       "0.11"  //
+        citadel_damage_indicator_height       "10"    //
+        citadel_damage_indicator_radius       "1"     //
+        citadel_damage_indicator_width        "10"    //
+        citadel_minimap_overlap_scan_distance "0"     //
+        citadel_player_outline_enemies        "false" //
 
         // ================ cl_ Commands ================
         cl_bone_cache_optimization    "1"     //
@@ -1239,7 +1191,6 @@ GameInfo
         cl_ragdoll_default_scale      "0"     //
 
         // ================ lb_ Commands ================
-        lb_allow_time_sliced_shadow_map_rendering              "false" //
         lb_bin_slices                                          "0"     //
         lb_csm_cross_fade_override                             "0"     //
         lb_csm_distance_fade_override                          "0"     //
@@ -1250,7 +1201,6 @@ GameInfo
         lb_dynamic_shadow_resolution_quantization              "8"     //
         lb_enable_fog_mixed_shadows                            "false" //
         lb_enable_lights                                       "0"     //
-        lb_enable_newsum                                       "false" //
         lb_max_visible_barn_lights_override                    "1"     //
         lb_mixed_shadows                                       "false" //
         lb_precomputed_shadowmap_enable                        "false" //
@@ -1260,14 +1210,11 @@ GameInfo
 
         // ================ r_ Commands ================
         r_aoproxy_cull_dist                  "0.01"  // default: ""
-        r_arealights                         "false" // default: ""
         r_character_decal_monitor_render_res "64"    // default: ""
         r_citadel_depthoffield_enable        "false" // default: ""
         r_citadel_fog_quality                "0"     // default: ""
         r_citadel_fsr_enable_mip_bias        "false" // default: ""
         r_citadel_shadowdb                   "8"     // default: ""
-        r_citadel_ssao_denoise_passes        "0"     // default: ""
-        r_citadel_ssao_radius                "0"     // default: ""
         r_enable_cubemap_fog                 "false" // default: ""
         r_enable_gradient_fog                "false" // default: ""
         r_enable_volume_fog                  "false" // default: ""
@@ -1281,13 +1228,11 @@ GameInfo
         r_ropetranslucent                    "false" // default: ""
         r_smooth_morph_normals               "false" // default: "true"
         r_ssao_blur                          "false" // default: "true"
-        r_texture_budget_dynamic             "1"     // default: ""
         r_texture_lod_scale                  "8"     // default: "1" | Scale factor for requested texture size (texture streaming)
         r_texture_nonstreaming_load          "1"     // default: ""
         r_texture_pool_reduce_rate           "512"   // default: ""
-        r_texture_pool_size                  "256"   // default: ""
+        r_texture_pool_size                  "2048"  // default: ""
         r_texture_stream_max_resolution      "128"   // default: ""
-        r_texture_stream_resolution_bias     "0.01"  // default: ""
         r_world_wind_frequency_grass         "0"     // default: ""
         r_world_wind_frequency_trees         "0"     // default: ""
 
@@ -1303,7 +1248,6 @@ GameInfo
         rope_wind_dist            "0" //
 
         // ================ sc_ Commands ================
-        sc_aggregate_gpu_vis_culling          "true"  //
         sc_cache_envmap_lpv_lookup            "true"  //
         sc_clutter_density_full_size          "0.5"   //
         sc_clutter_density_none_size          "1"     //
@@ -1315,11 +1259,9 @@ GameInfo
         sc_max_framebuffer_copies_per_layer   "0"     //
 
         // ================ Misc Testing Commands ================
-        r_citadel_shader_quality                     "0"     // default: "0" | Shader quality: 0 = low, 1 = medium, 2 = high (area lights, cubemaps on rough surfaces) This command was randomly re-added and is set to 2
         animgraph_enable_dirty_netvar_optimization   "true"  //
         citadel_hud_unit_indicators_v2_show_distance "true"  //
         con_enable                                   "true"  //
-        dsd_slow_cpu                                 "1"     //
         dsp_volume                                   "0"     //
         fx_drawmetalspark                            "false" //
         mat_tonemap_bloom_scale                      "0"     //
@@ -1338,7 +1280,7 @@ GameInfo
         wind_system_temporal_smoothing               "false" //
 
 
-        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.2 ------------------------------- \\
+        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.3 ------------------------------- \\
 
 
         rate
@@ -1354,22 +1296,17 @@ GameInfo
         sv_maxunlag_player           "0.200"
         sv_lagcomp_filterbyviewangle "false"
         cl_usesocketsforloopback     "1"
-        cl_poll_network_early        "0"
         cq_buffer_bloat_msecs_max    "120" // 7.68 ticks @64hz max cq bloat
 
         // Networking - Induced latency (pred offset)
-        cl_tickpacket_recvmargin_desired              "5"     // 5 ms base, min. floor for protecting against thrashing the queue
-        cl_tickpacket_desired_queuelength             "1"
-        cl_async_usercmd_send_disabled_recvmargin_min "0.5"   // Additional frame since we do not use the async usercmd send (potentially unneccessary)
-        cl_clock_buffer_ticks                         "1"     // Buffer added to the simulation clock margin ( affects pred offset and cadence of client world ticks )
-        cl_interp_ratio                               "0"
-        cl_async_usercmd_send                         "false" // We don't support early prediction at the moment, which async send requires
+        cl_tickpacket_recvmargin_desired "5" // 5 ms base, min. floor for protecting against thrashing the queue
+        cl_interp_ratio                  "0"
+        cl_async_usercmd_send            "false" // We don't support early prediction at the moment, which async send requires
 
         // Nav gen
         nav_gen_connect_dist_a "2.0"
 
         // Spew warning when adding/removing classes to/from the top of the hierarchy
-        panorama_classes_perf_warning_threshold_ms "0.75"
 
         // Panorama - enable minidumps on JS exceptions
         panorama_js_minidumps "1"
@@ -1391,7 +1328,6 @@ GameInfo
         snd_steamaudio_active_hrtf                                       "0"
         snd_steamaudio_pathing_order                                     "3"
         snd_steamaudio_pathing_order_rendering                           "3"
-        snd_steamaudio_enable_pathing                                    "0"
         snd_steamaudio_enable_reverb                                     "0"
         snd_steamaudio_reverb_level_db                                   "-6"
         snd_steamaudio_enable_pathing                                    "0"
@@ -1404,7 +1340,6 @@ GameInfo
         snd_steamaudio_custombake_dimensions_smallsizefield_bake_enabled "0"
         snd_steamaudio_dimensions_max_ray_length                         "2500"
         cl_disconnect_soundevent                                         "citadel.convar.stop_all_game_layer_soundevents"
-        snd_event_browser_default_stack                                  "citadel_default_3d"
 
         // voip
         voice_in_process "1"
@@ -1427,7 +1362,6 @@ GameInfo
 
         audio_enclosure_calc_enabled "0"
 
-        sc_layer_batch_threshold_fullsort "20"
 
         // Perf/Parallelism
         iv_parallel_restore "1"
@@ -1464,7 +1398,6 @@ GameInfo
         cl_joystick_enabled       "0"
         panorama_joystick_enabled "0"
 
-        snd_event_browser_focus_events "true"
 
         cl_max_particle_pvs_aabb_edge_length "100"
 
@@ -1481,15 +1414,13 @@ GameInfo
 
         update_all_keyframed_in_spatial_partition_update               "0"
         parallel_update_surrounding_bounds_in_spatial_partition_update "1"
-        always_perform_full_spatial_partition_update                   "1"
         cl_interp_parallel                                             "1"
         parallel_perform_invalidate_physics                            "1"
         phys_agg_world_compounds                                       "0"
-
-        phys_cull_internal_mesh_contacts "1"
-        cl_updaterate                "128"
-        sv_parallel_checktransmit    "2"
-        net_gather_child_fields_only "1"
+        phys_cull_internal_mesh_contacts                               "1"
+        cl_updaterate                                                  "128"
+        sv_parallel_checktransmit                                      "2"
+        net_gather_child_fields_only                                   "1"
     }
 
     Memory
